@@ -21,7 +21,7 @@ def fetch_local_weather(latitude, longitude):
         session.headers["User-Agent"] = "InfoGrab/1.0 (personal weather summary)"
         response = session.get("https://api.open-meteo.com/v1/forecast", params={
             "latitude": latitude, "longitude": longitude, "timezone": "Asia/Shanghai",
-            "hourly": ",".join(VARIABLES), "forecast_hours": 8,
+            "hourly": ",".join(VARIABLES), "forecast_hours": 9,
             "models": ",".join(MODELS), "wind_speed_unit": "ms",
         }, timeout=(5, 30))
         response.raise_for_status()

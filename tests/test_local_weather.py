@@ -88,7 +88,7 @@ class LocalWeatherTests(unittest.TestCase):
         fetch.assert_called_once_with(22.27, 113.57)
         generate.assert_called_once()
         public = get_local_weather(db_path=self.db, now=NOW)
-        self.assertEqual(set(public), {"text", "generated_at", "valid_until"})
+        self.assertEqual(set(public), {"text", "generated_at", "valid_from", "valid_until", "checked_at", "periods"})
         self.assertNotIn("22.27", json.dumps(public))
         self.assertEqual(get_local_weather(db_path=self.db, now=NOW + timedelta(hours=6)), {})
 
@@ -101,7 +101,7 @@ class LocalWeatherTests(unittest.TestCase):
         self.assertEqual(result["status"], "partial")
         self.assertTrue(get_local_weather(db_path=self.db, now=NOW)["text"])
         generate.assert_called_once()
-        self.assertEqual(get_dashboard_snapshot(CACHE, db_path=self.db)["status"], "fallback")
+        self.assertEqual(next(iter(get_dashboard_snapshot(CACHE, db_path=self.db)["periods"].values()))["status"], "fallback")
 
     @patch("services.local_weather.pipeline.fetch_local_weather", side_effect=requests.Timeout())
     @patch("services.local_weather.pipeline.generate_line")

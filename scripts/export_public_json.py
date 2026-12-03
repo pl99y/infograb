@@ -39,6 +39,7 @@ from services.news_timeline.queries import get_news_timeline_latest  # noqa: E40
 from services.hotsearch.pipeline import fetch_hotsearch_snapshot  # noqa: E402
 from services.hotsearch.queries import get_hotsearch_latest  # noqa: E402
 from services.history.pipeline import refresh_history_once, get_history_today  # noqa: E402
+from services.local_weather.pipeline import refresh_local_weather_once, get_local_weather
 from services.market.calendar import get_market_calendar
 from services.commodities.pipeline import fetch_commodities_once, get_commodities
 from services.focus.pipeline import fetch_hotsearch_bundle, get_focus
@@ -88,6 +89,7 @@ def fetch_all(skip_fetch: bool) -> dict:
         return attempts
 
     db_path = str(DB_PATH)
+    collect(attempts, "local_weather.json", lambda: refresh_local_weather_once(db_path=db_path, review_only=True))
     collect(attempts, "energy_latest.json", lambda: fetch_energy_once(db_path=db_path), evidence=("quotes_saved",))
     collect(attempts, "market_latest.json", lambda: fetch_market_snapshots_once(db_path=db_path))
     collect(attempts, "commodities_latest.json", lambda: fetch_commodities_once(db_path=db_path))
@@ -137,6 +139,7 @@ def export_all(attempts: dict) -> None:
         return combined[:len(weather)], combined[len(weather):]
 
     exports = {
+        "local_weather.json": lambda: get_local_weather(db_path=db_path),
         "market_calendar.json": get_market_calendar,
         "commodities_latest.json": lambda: get_commodities(db_path=db_path),
         "focus_latest.json": lambda: get_focus(db_path=db_path),

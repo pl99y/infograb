@@ -17,7 +17,7 @@ import { createF1Module } from "./modules/f1/index.js?v=64";
 import { createFeedModule } from "./modules/feed/index.js?v=64";
 import { createNewsTimelineModule } from "./modules/news-timeline/index.js?v=63";
 
-import { createHistoryModule } from "./modules/history/index.js?v=59";
+import { createHistoryModule } from "./modules/history/index.js?v=67";
 
 function createContext() {
   const store = createStore();

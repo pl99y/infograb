@@ -9,10 +9,10 @@ from collectors.local_weather_fetcher import MODELS
 LOCAL_TIME = ZoneInfo("Asia/Shanghai")
 
 
-def summarize_weather(payload, metadata, now):
+def summarize_weather(payload, metadata, now, *, window_start=None):
     hourly = payload.get("hourly", {})
     times = [datetime.fromisoformat(t).replace(tzinfo=LOCAL_TIME) for t in hourly.get("time", [])]
-    indices = [i for i, t in enumerate(times) if t > now][:6]
+    indices = [i for i, t in enumerate(times) if t > (window_start or now)][:6]
     if len(indices) != 6 or any((times[b] - times[a]).total_seconds() != 3600
                                 for a, b in zip(indices, indices[1:])):
         raise ValueError("Incomplete six-hour weather window")
@@ -67,6 +67,8 @@ def summarize_weather(payload, metadata, now):
                                               - min(values("temperature_2m", m)[i] for m in valid) for i in range(6)), 1),
         "rain_models": rain_votes, "dry_models": len(valid) - rain_votes,
         "rain_total_range_mm": [round(min(rain), 1), round(max(rain), 1)],
+        "rain_median_mm": round(median(rain), 1),
+        "gust_median_ms": round(median(gusts), 1) if gusts else None,
         "gust_model_count": len(gusts), "gust_max_range_ms": [min(gusts), max(gusts)] if gusts else None,
         "humidity_range_pct": [min(humidity), max(humidity)] if humidity else None,
         "daylight": bool(day and any(day)), "tags": tags,

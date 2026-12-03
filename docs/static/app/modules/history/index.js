@@ -1,3 +1,5 @@
+import { selectWeather } from "./weather.js?v=67";
+
 const SHANGHAI_DATE = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
 });
@@ -31,9 +33,10 @@ export function createHistoryModule(ctx) {
       result.push({kind: "history", text: `历史上的今天 · ${card.year}年　${title}。${card.comment || ""}`,
         title: `${card.fact}\n来源：Wikipedia · CC BY-SA 4.0`});
     }
-    if (typeof weather?.text === "string" && weather.text && Date.parse(weather.valid_until) > Date.now()) {
-      result.push({kind: "weather", text: `天气占卜 · ${weather.text}`,
-        title: "天气数据：Open-Meteo · CC BY 4.0；AI 或规则改写，仅供参考。"});
+    const currentWeather = selectWeather(weather);
+    if (currentWeather) {
+      result.push({kind: "weather", text: `天气占卜 · ${currentWeather.text}`,
+        title: `天气数据：Open-Meteo · CC BY 4.0；预报复查 ${currentWeather.checked_at ? new Date(currentWeather.checked_at).toLocaleString() : "未提供"}；AI 或规则改写，仅供参考。`});
     }
     if (focus?.text && Date.parse(focus.valid_until) > Date.now()) {
       result.push({kind: "focus", text: `当前关注 · ${focus.text}`,

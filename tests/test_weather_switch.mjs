@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { selectWeather } from '../docs/static/app/modules/history/weather.js';
+const before={text:'旧天气',valid_from:'2026-12-03T02:00:00+08:00',valid_until:'2026-12-03T08:00:00+08:00'};
+const next={text:'新天气',valid_from:'2026-12-03T08:00:00+08:00',valid_until:'2026-12-03T14:00:00+08:00'};
+const payload={...before,periods:[before,next]};
+assert.equal(selectWeather(payload,Date.parse('2026-12-03T07:59:59+08:00')).text,'旧天气');
+assert.equal(selectWeather(payload,Date.parse('2026-12-03T08:00:00+08:00')).text,'新天气');
+assert.equal(selectWeather(payload,Date.parse('2026-12-03T14:00:00+08:00')),null);
+assert.equal(selectWeather({periods:[next]},Date.parse('2026-12-03T07:59:59+08:00')),null);
+assert.equal(selectWeather(before,Date.parse('2026-12-03T07:00:00+08:00')).text,'旧天气');
+console.log('Weather: preloaded period switch at exact boundary, no early display, expiry and legacy compatibility passed');

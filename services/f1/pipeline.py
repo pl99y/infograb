@@ -120,6 +120,8 @@ def _translate_f1_titles(con: sqlite3.Connection, articles: list[F1NewsArticle])
         SELECT normalized_url, title, title_zh, translation_provider
         FROM f1_news_articles
         WHERE title_zh IS NOT NULL AND TRIM(title_zh) <> ''
+          AND title_zh GLOB '*[一-鿿]*'
+          AND LOWER(TRIM(COALESCE(translation_provider, ''))) NOT IN ('failed', 'pending')
         """
     ).fetchall()
     cached_by_url = {

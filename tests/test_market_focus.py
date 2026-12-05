@@ -141,13 +141,13 @@ class MarketFocusTests(unittest.TestCase):
     def test_digest_and_focus_share_one_model_request(self, post):
         post.return_value.status_code = 200
         post.return_value.json.return_value = {"candidates": [{"content": {"parts": [{"text": json.dumps({
-            "summary": "摘要", "priority_items": [], "focus": {"id": "id", "text": "关注"}})}]}}]}
+            "summary": "摘要", "priority_items": [], "focus": {"id": "focus_001", "text": "关注"}})}]}}]}
         result = hotsearch.generate_hotsearch_ai_digest([{"title": "热搜"}], self.evidence())
         post.assert_called_once()
         self.assertIn('gemini-3.1-flash-lite', post.call_args.args[0])
-        self.assertEqual(result["focus"]["id"], "id")
+        self.assertEqual(result["focus"]["id"], self.evidence()[0]["id"])
         prompt = post.call_args.kwargs["json"]["contents"][0]["parts"][0]["text"]
-        self.assertIn('热搜', prompt); self.assertIn(self.evidence()[0]["id"], prompt)
+        self.assertIn('热搜', prompt); self.assertIn("focus_001", prompt); self.assertIn("hot_001", prompt)
 
 
 if __name__ == '__main__': unittest.main()

@@ -100,7 +100,7 @@ function renderAiDigest(digest) {
     : "";
 
   const noMajor = digest.no_major_news === true
-    ? `<div class="hotsearch-no-major">当前热搜中未发现明显需要重点关注的公共新闻。</div>`
+    ? `<div class="hotsearch-no-major">下方热搜榜仍可正常查看。</div>`
     : "";
 
   return `

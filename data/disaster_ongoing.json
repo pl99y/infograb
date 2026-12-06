@@ -1,0 +1,465 @@
+[
+  {
+    "id": 328116,
+    "group_key": "volcano|c65ff317c454c1d4e54365e93a3a2955e5f5a466",
+    "event_type": "volcano",
+    "severity_level": "high",
+    "severity_color": "high",
+    "title": "San Cristobal",
+    "summary": "VRP 154.95 MW · VIIRS · 19.12 km",
+    "started_at": "2026-12-05T19:18:02+00:00",
+    "updated_at": "2026-12-05T19:18:02+00:00",
+    "location_text": "San Cristobal",
+    "lat": null,
+    "lon": null,
+    "source_primary": "MIROVA",
+    "source_secondary": "VIIRS",
+    "status": "active",
+    "map_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR.php?volcano_id=344020",
+    "official_link": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR.php?volcano_id=344020",
+    "country_code": null,
+    "payload": {
+      "volcano_id": "344020",
+      "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR.php?volcano_id=344020",
+      "vrp_mw": 154.95,
+      "distance_km": 19.12,
+      "sensor": "VIIRS",
+      "row_class": [
+        "high"
+      ],
+      "source_page": "https://www.mirovaweb.it/NRT/",
+      "sensors": [
+        "VIIRS"
+      ],
+      "reports": [
+        {
+          "volcano_id": "344020",
+          "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR.php?volcano_id=344020",
+          "vrp_mw": 154.95,
+          "distance_km": 19.12,
+          "sensor": "VIIRS",
+          "row_class": [
+            "high"
+          ],
+          "source_page": "https://www.mirovaweb.it/NRT/"
+        }
+      ],
+      "merged_count": 1
+    },
+    "member_event_ids": [
+      328214
+    ],
+    "occurred_at": "2026-12-05T19:18:02+00:00",
+    "published_at": "2026-12-05T19:18:02+00:00",
+    "fetched_at": "2026-12-05T19:18:02+00:00",
+    "display_zh": {
+      "title": "圣克里斯托瓦尔火山",
+      "region": "圣克里斯托瓦尔",
+      "summary": ""
+    }
+  },
+  {
+    "id": 328119,
+    "group_key": "typhoon|TC|jtwc_abio|jtwc_abio|south_indian_ocean_area|tc_05s|4cefe7afca6e33e1",
+    "event_type": "typhoon",
+    "severity_level": "high",
+    "severity_color": "high",
+    "title": "Tropical Cyclone 05S (Bertrand)",
+    "summary": "wind 75 kt (gust 90)",
+    "started_at": "2026-12-05T18:00:00+00:00",
+    "updated_at": "2026-12-05T18:00:00+00:00",
+    "location_text": "5.0S 86.3E",
+    "lat": -5.0,
+    "lon": 86.3,
+    "source_primary": "JTWC-ABIO",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://www.google.com/maps?q=-5.0,86.3",
+    "official_link": "https://www.google.com/maps?q=-5.0,86.3",
+    "country_code": null,
+    "payload": {
+      "item_type": "warning",
+      "source": "jtwc_abio",
+      "source_key": "jtwc_abio|south_indian_ocean_area|tc_05s",
+      "content_hash": "4cefe7afca6e33e1",
+      "platform_summary": "5.0S 86.3E | wind 75 kt (gust 90)",
+      "platform_location": "5.0S 86.3E",
+      "wind": "75 kt (gust 90)",
+      "risk_48h": null,
+      "risk_7d": null,
+      "next_update": null,
+      "raw_text": "(1) AT 05DEC26 0600Z, TROPICAL CYCLONE 05S (BERTRAND) WAS LOCATED \nNEAR 5.0S 86.3E, APPROXIMATELY 833 NM EAST OF DIEGO GARCIA, AND HAD \nTRACKED WESTWARD AT 04 KNOTS OVER THE PAST SIX HOURS. MAXIMUM SUSTAINED \nSURFACE WINDS WERE ESTIMATED AT 75 KNOTS GUSTING TO 90 KNOTS. SEE REF A \n(WTXS31 PGTW 050900) FOR FURTHER DETAILS.",
+      "metadata": {
+        "basin_section": "SOUTH INDIAN OCEAN AREA (135E WEST TO COAST OF AFRICA)",
+        "storm_class": "TROPICAL CYCLONE",
+        "storm_id": "05S",
+        "storm_name": "BERTRAND",
+        "fix_date": "05DEC26",
+        "fix_time": "05DEC26 0600Z",
+        "lat": -5.0,
+        "lon": 86.3,
+        "movement_text": "WESTWARD",
+        "movement_kt": 4,
+        "wind_kt": 75,
+        "gust_kt": 90,
+        "warning_reference": "WTXS31 PGTW 050900",
+        "bulletin_issue_at": "2026-12-05T18:00:00+00:00"
+      }
+    },
+    "member_event_ids": [
+      328218
+    ],
+    "occurred_at": "2026-12-05T18:00:00+00:00",
+    "published_at": "2026-12-05T18:00:00+00:00",
+    "fetched_at": "2026-12-05T18:00:00+00:00",
+    "display_zh": {
+      "title": "热带气旋伯特兰",
+      "region": "南纬5.0度 东经86.3度",
+      "summary": "风速75节，阵风90节"
+    }
+  },
+  {
+    "id": 328117,
+    "group_key": "typhoon|TC|jtwc_abpw|jtwc_abpw|south_pacific_area|tc_06p|63d5173abba27fb8",
+    "event_type": "typhoon",
+    "severity_level": "high",
+    "severity_color": "high",
+    "title": "Tropical Cyclone 06P (Xavier)",
+    "summary": "wind 35 kt (gust 45)",
+    "started_at": "2026-12-05T18:00:00+00:00",
+    "updated_at": "2026-12-05T18:00:00+00:00",
+    "location_text": "11.0S 169.0E",
+    "lat": -11.0,
+    "lon": 169.0,
+    "source_primary": "JTWC-ABPW",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://www.google.com/maps?q=-11.0,169.0",
+    "official_link": "https://www.google.com/maps?q=-11.0,169.0",
+    "country_code": null,
+    "payload": {
+      "item_type": "warning",
+      "source": "jtwc_abpw",
+      "source_key": "jtwc_abpw|south_pacific_area|tc_06p",
+      "content_hash": "63d5173abba27fb8",
+      "platform_summary": "11.0S 169.0E | wind 35 kt (gust 45)",
+      "platform_location": "11.0S 169.0E",
+      "wind": "35 kt (gust 45)",
+      "risk_48h": null,
+      "risk_7d": null,
+      "next_update": null,
+      "raw_text": "(1) AT 05DEC26 0000Z, TROPICAL CYCLONE 06P (XAVIER) WAS LOCATED \nNEAR 11.0S 169.0E, APPROXIMATELY 404 NM NORTH OF PORT VILA, VANUATU, AND \nHAD TRACKED WESTWARD AT 15 KNOTS OVER THE PAST SIX HOURS. MAXIMUM \nSUSTAINED SURFACE WINDS WERE ESTIMATED AT 35 KNOTS GUSTING TO 45 KNOTS. \nSEE REF A (WTPS31 PGTW 050300) FOR THE FINAL WARNING ON THIS SYSTEM.",
+      "metadata": {
+        "basin_section": "SOUTH PACIFIC AREA (WEST COAST OF SOUTH AMERICA TO 135 EAST)",
+        "storm_class": "TROPICAL CYCLONE",
+        "storm_id": "06P",
+        "storm_name": "XAVIER",
+        "fix_date": "05DEC26",
+        "fix_time": "05DEC26 0000Z",
+        "lat": -11.0,
+        "lon": 169.0,
+        "movement_text": "WESTWARD",
+        "movement_kt": 15,
+        "wind_kt": 35,
+        "gust_kt": 45,
+        "warning_reference": "WTPS31 PGTW 050300",
+        "bulletin_issue_at": "2026-12-05T18:00:00+00:00"
+      }
+    },
+    "member_event_ids": [
+      328220
+    ],
+    "occurred_at": "2026-12-05T18:00:00+00:00",
+    "published_at": "2026-12-05T18:00:00+00:00",
+    "fetched_at": "2026-12-05T18:00:00+00:00",
+    "display_zh": {
+      "title": "热带气旋泽维尔 (Xavier)",
+      "region": "南太平洋",
+      "summary": "风速35节，阵风45节"
+    }
+  },
+  {
+    "id": 328120,
+    "group_key": "typhoon|TC|jtwc_abio|jtwc_abio|north_indian_ocean_area|invest_93b|564d50ddba0c6e31",
+    "event_type": "typhoon",
+    "severity_level": "low",
+    "severity_color": "low",
+    "title": "INVEST 93B",
+    "summary": "wind 18-23 kt · 100 mb · Low",
+    "started_at": "2026-12-05T18:00:00+00:00",
+    "updated_at": "2026-12-05T18:00:00+00:00",
+    "location_text": "4.5N 83.1E",
+    "lat": 4.5,
+    "lon": 83.1,
+    "source_primary": "JTWC-ABIO",
+    "source_secondary": "disturbance",
+    "status": "active",
+    "map_url": "https://www.google.com/maps?q=4.5,83.1",
+    "official_link": "https://www.google.com/maps?q=4.5,83.1",
+    "country_code": null,
+    "payload": {
+      "item_type": "disturbance",
+      "source": "jtwc_abio",
+      "source_key": "jtwc_abio|north_indian_ocean_area|invest_93b",
+      "content_hash": "564d50ddba0c6e31",
+      "platform_summary": "4.5N 83.1E | winds 18-23 kt | 100 mb | LOW",
+      "platform_location": "4.5N 83.1E",
+      "wind": "18-23 kt",
+      "risk_48h": null,
+      "risk_7d": null,
+      "next_update": null,
+      "raw_text": "(1) THE AREA OF CONVECTION (INVEST 93B) PREVIOUSLY LOCATED NEAR \n4.4N 83.2E IS NOW LOCATED NEAR 4.5N 83.1E, APPROXIMATELY 240 NM SOUTH-\nSOUTHEAST OF COLOMBO. ANIMATED ENHANCED INFRARED (EIR) SATELLITE IMAGERY \nDEPICTS FRAGMENTED BANDS OF CONVECTION ALONG THE NORTHERN AND SOUTHERN \nPERIPHERIES OF THE BROAD LOW-LEVEL CIRCULATION CENTER (LLCC) SITUATED \nSOUTHEAST OF SRI LANKA. THE DISTURBANCE LIES IN A FAVORABLE ENVIRONMENT \nWITH LOW VERTICAL WIND SHEAR (10-15 KTS), MODERATE POLEWARD UPPER-LEVEL \nOUTFLOW, AND WARM SEA SURFACE TEMPERATURES (29-30 C). DETERMINISTIC AND \nENSEMBLE MODELS AGREE ON FURTHER DEVELOPMENT OVER THE NEXT 48 HOURS AS \nTHE SYSTEM TRACKS SLOWLY WESTWARD. MAXIMUM SUSTAINED SURFACE WINDS ARE \nESTIMATED AT 18 TO 23 KNOTS. MINIMUM SEA LEVEL PRESSURE IS ESTIMATED TO \nBE NEAR 100 MB. THE POTENTIAL FOR THE DEVELOPMENT OF A SIGNIFICANT \nTROPICAL CYCLONE WITHIN THE NEXT 24 HOURS REMAINS LOW.",
+      "metadata": {
+        "basin_section": "NORTH INDIAN OCEAN AREA (MALAY PENINSULA WEST TO COAST OF AFRICA)",
+        "invest_id": "93B",
+        "lat": 4.5,
+        "lon": 83.1,
+        "wind_kt_min": 18,
+        "wind_kt_max": 23,
+        "wind_kt": 23,
+        "pressure_mb": 100,
+        "development_phrase": "REMAINS",
+        "development_level": "LOW",
+        "bulletin_issue_at": "2026-12-05T18:00:00+00:00"
+      }
+    },
+    "member_event_ids": [
+      328217
+    ],
+    "occurred_at": "2026-12-05T18:00:00+00:00",
+    "published_at": "2026-12-05T18:00:00+00:00",
+    "fetched_at": "2026-12-05T18:00:00+00:00",
+    "display_zh": {
+      "title": "INVEST 93B 热带扰动",
+      "region": "",
+      "summary": "风速18-23节，气压100毫巴，等级为低。"
+    }
+  },
+  {
+    "id": 328118,
+    "group_key": "typhoon|TC|jtwc_abpw|jtwc_abpw|western_north_pacific_area|invest_92w|b7d99e189423407f",
+    "event_type": "typhoon",
+    "severity_level": "low",
+    "severity_color": "low",
+    "title": "INVEST 92W",
+    "summary": "wind 18-23 kt · 1008 mb",
+    "started_at": "2026-12-05T18:00:00+00:00",
+    "updated_at": "2026-12-05T18:00:00+00:00",
+    "location_text": "13.3N 111.6E",
+    "lat": 13.3,
+    "lon": 111.6,
+    "source_primary": "JTWC-ABPW",
+    "source_secondary": "disturbance",
+    "status": "monitoring",
+    "map_url": "https://www.google.com/maps?q=13.3,111.6",
+    "official_link": "https://www.google.com/maps?q=13.3,111.6",
+    "country_code": null,
+    "payload": {
+      "item_type": "disturbance",
+      "source": "jtwc_abpw",
+      "source_key": "jtwc_abpw|western_north_pacific_area|invest_92w",
+      "content_hash": "b7d99e189423407f",
+      "platform_summary": "13.3N 111.6E | winds 18-23 kt | 1008 mb",
+      "platform_location": "13.3N 111.6E",
+      "wind": "18-23 kt",
+      "risk_48h": null,
+      "risk_7d": null,
+      "next_update": null,
+      "raw_text": "(1) AN AREA OF CONVECTION (INVEST 92W) HAS PERSISTED NEAR 13.3N \n111.6E, APPROXIMATELY 303 NM SOUTHEAST OF HUE. ANIMATED ENHANCED \nINFRARED (EIR) SATELLITE IMAGERY DEPICTS FLARING CONVECTION ALONG THE \nNORTHERN PERIPHERY OF A SHARP SURFACE TROUGH. THE SYSTEM CURRENTLY LACKS \nWESTERLY WINDS ALONG THE SOUTHERN SEMICIRCLE, THEREFORE 92W IS \nCLASSIFIED AS A TROPICAL WAVE. ENVIRONMENTAL ANALYSIS INDICATES A \nFAVORABLE ENVIRONMENT WITH LOW TO MODERATE VERTICAL WIND SHEAR (15-20 \nKTS), STRONG POLEWARD UPPER-LEVEL OUTFLOW, AND WARM SEA SURFACE \nTEMPERATURES (28-29 C). GLOBAL DETERMINISTIC AND ENSEMBLE MODELS SHOW \nLITTLE TO NO DEVELOPMENT OVER THE NEXT 24 HOURS AS THE SYSTEM TRACKS \nNORTH-NORTHWESTWARD. MAXIMUM SUSTAINED SURFACE WINDS ARE ESTIMATED AT 18 \nTO 23 KNOTS. MINIMUM SEA LEVEL PRESSURE IS ESTIMATED TO BE NEAR 1008 MB. \nTHE POTENTIAL FOR THE DEVELOPMENT OF A SIGNIFICANT TROPICAL CYCLONE \nWITHIN THE NEXT 24 HOURS IS LOW.",
+      "metadata": {
+        "basin_section": "WESTERN NORTH PACIFIC AREA (180 TO MALAY PENINSULA)",
+        "invest_id": "92W",
+        "lat": 13.3,
+        "lon": 111.6,
+        "wind_kt_min": 18,
+        "wind_kt_max": 23,
+        "wind_kt": 23,
+        "pressure_mb": 1008,
+        "bulletin_issue_at": "2026-12-05T18:00:00+00:00"
+      }
+    },
+    "member_event_ids": [
+      328219
+    ],
+    "occurred_at": "2026-12-05T18:00:00+00:00",
+    "published_at": "2026-12-05T18:00:00+00:00",
+    "fetched_at": "2026-12-05T18:00:00+00:00",
+    "display_zh": {
+      "title": "INVEST 92W台风",
+      "region": "13.3N 111.6E",
+      "summary": "风速18-23节，气压1008毫巴"
+    }
+  },
+  {
+    "id": 328121,
+    "group_key": "volcano|316b94ed42e8bdef6693830a561dd3f4db5c6ece",
+    "event_type": "volcano",
+    "severity_level": "high",
+    "severity_color": "high",
+    "title": "Nyamuragira",
+    "summary": "VRP 989.71 MW · MODIS · 4.00 km",
+    "started_at": "2026-12-05T14:15:00+00:00",
+    "updated_at": "2026-12-05T14:15:00+00:00",
+    "location_text": "Nyamuragira",
+    "lat": null,
+    "lon": null,
+    "source_primary": "MIROVA",
+    "source_secondary": "MODIS",
+    "status": "active",
+    "map_url": "https://www.mirovaweb.it/NRT/volcanoDetails_MOD.php?volcano_id=223020",
+    "official_link": "https://www.mirovaweb.it/NRT/volcanoDetails_MOD.php?volcano_id=223020",
+    "country_code": null,
+    "payload": {
+      "volcano_id": "223020",
+      "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_MOD.php?volcano_id=223020",
+      "vrp_mw": 989.71,
+      "distance_km": 4.0,
+      "sensor": "MODIS",
+      "row_class": [
+        "high"
+      ],
+      "source_page": "https://www.mirovaweb.it/NRT/",
+      "sensors": [
+        "MODIS"
+      ],
+      "reports": [
+        {
+          "volcano_id": "223020",
+          "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_MOD.php?volcano_id=223020",
+          "vrp_mw": 989.71,
+          "distance_km": 4.0,
+          "sensor": "MODIS",
+          "row_class": [
+            "high"
+          ],
+          "source_page": "https://www.mirovaweb.it/NRT/"
+        }
+      ],
+      "merged_count": 1
+    },
+    "member_event_ids": [
+      328215
+    ],
+    "occurred_at": "2026-12-05T14:15:00+00:00",
+    "published_at": "2026-12-05T14:15:00+00:00",
+    "fetched_at": "2026-12-05T14:15:00+00:00",
+    "display_zh": {
+      "title": "尼亚穆拉吉拉火山活动",
+      "region": "尼亚穆拉吉拉",
+      "summary": "VRP 989.71 MW · MODIS · 4.00 km"
+    }
+  },
+  {
+    "id": 328122,
+    "group_key": "volcano|f82566b564f87b5ac378caa707147fd22a8965b4",
+    "event_type": "volcano",
+    "severity_level": "high",
+    "severity_color": "high",
+    "title": "Nyamuragira",
+    "summary": "VRP 243.47 MW · VIIRS / VIIRS375 · 5.71 km",
+    "started_at": "2026-12-05T11:48:01+00:00",
+    "updated_at": "2026-12-05T11:48:01+00:00",
+    "location_text": "Nyamuragira",
+    "lat": null,
+    "lon": null,
+    "source_primary": "MIROVA",
+    "source_secondary": "VIIRS / VIIRS375",
+    "status": "active",
+    "map_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR.php?volcano_id=223020",
+    "official_link": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR.php?volcano_id=223020",
+    "country_code": null,
+    "payload": {
+      "volcano_id": "223020",
+      "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR.php?volcano_id=223020",
+      "vrp_mw": 243.47,
+      "distance_km": 6.05,
+      "sensor": "VIIRS",
+      "row_class": [
+        "high",
+        "low"
+      ],
+      "source_page": "https://www.mirovaweb.it/NRT/",
+      "sensors": [
+        "VIIRS",
+        "VIIRS375"
+      ],
+      "reports": [
+        {
+          "volcano_id": "223020",
+          "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR.php?volcano_id=223020",
+          "vrp_mw": 243.47,
+          "distance_km": 6.05,
+          "sensor": "VIIRS",
+          "row_class": [
+            "high"
+          ],
+          "source_page": "https://www.mirovaweb.it/NRT/"
+        },
+        {
+          "volcano_id": "223020",
+          "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR375.php?volcano_id=223020",
+          "vrp_mw": 3.46,
+          "distance_km": 5.71,
+          "sensor": "VIIRS375",
+          "row_class": [
+            "low"
+          ],
+          "source_page": "https://www.mirovaweb.it/NRT/"
+        }
+      ],
+      "merged_count": 2
+    },
+    "member_event_ids": [
+      328216
+    ],
+    "occurred_at": "2026-12-05T11:48:01+00:00",
+    "published_at": "2026-12-05T11:48:01+00:00",
+    "fetched_at": "2026-12-05T11:48:01+00:00",
+    "display_zh": {
+      "title": "尼亚穆拉吉拉火山",
+      "region": "尼亚穆拉吉拉",
+      "summary": "VRP 243.47 MW · VIIRS / VIIRS375 · 5.71 km"
+    }
+  },
+  {
+    "id": 328123,
+    "group_key": "earthquake|us6000ufvn",
+    "event_type": "earthquake",
+    "severity_level": "high",
+    "severity_color": "high",
+    "title": "M 6.1 - southern East Pacific Rise",
+    "summary": "southern East Pacific Rise",
+    "started_at": "2026-12-05T05:49:35.412000+00:00",
+    "updated_at": "2026-12-05T07:54:44.877000+00:00",
+    "location_text": "southern East Pacific Rise",
+    "lat": -56.0877,
+    "lon": -124.3657,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufvn",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ufvn",
+    "country_code": null,
+    "payload": {
+      "mag": 6.1,
+      "depth_km": 10.0,
+      "place": "southern East Pacific Rise",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us6000ufvn.geojson",
+      "alert": "green",
+      "sig": 572,
+      "tsunami": 0,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      328213
+    ],
+    "occurred_at": "2026-12-05T05:49:35.412000+00:00",
+    "published_at": "2026-12-05T05:49:35.412000+00:00",
+    "fetched_at": "2026-12-05T05:49:35.412000+00:00",
+    "display_zh": {
+      "title": "东太平洋海岭南部 6.1级地震",
+      "region": "东太平洋海岭南部",
+      "summary": ""
+    }
+  }
+]

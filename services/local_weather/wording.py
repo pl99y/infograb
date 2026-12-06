@@ -104,12 +104,16 @@ LEGACY_RULE_LINES = {
 }
 
 
-def choose_line(summary, slot, avoid=()):
+def weather_kind(summary):
     tags = set(summary.get("tags", []))
     key = next((tag for tag in ("strong_wind", "heavy_rain", "hot", "cold", "cooling", "rain_disagreement") if tag in tags), None)
     if key is None:
         key = "rain" if summary.get("rain_models") else next((tag for tag in ("humid", "sunny") if tag in tags), "fair")
-    pool = RULE_LINES[key]
+    return key
+
+
+def choose_line(summary, slot, avoid=()):
+    pool = RULE_LINES[weather_kind(summary)]
     # Seven variants also avoid a four-period daily schedule repeating the same
     # wording at the same hour every day. Reads within a period are deterministic.
     for offset in range(len(pool)):

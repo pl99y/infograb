@@ -10,7 +10,8 @@ from collectors.local_weather_fetcher import fetch_local_weather
 from parsers.local_weather_parser import summarize_weather
 from services.history.pipeline import failure_reason
 from services.local_weather.prompt import PROMPT_VERSION, SYSTEM_PROMPT
-from services.local_weather.wording import choose_line, LEGACY_RULE_LINES
+from services.local_weather.wording import choose_line, LEGACY_RULE_LINES, weather_kind
+from services.local_weather.alternatives import parse_alternatives, pick_alternative
 from storage import get_dashboard_snapshot, save_dashboard_snapshot
 
 MODEL = "gemini-3.5-flash-lite"
@@ -36,7 +37,7 @@ def validate_line(text, summary):
     return text
 
 
-def generate_line(summary, api_key):
+def generate_line(summary, api_key, *, include_alternatives=False):
     response = requests.post(
         f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
         headers={"x-goog-api-key": api_key},
@@ -52,7 +53,9 @@ def generate_line(summary, api_key):
     if candidate.get("finishReason") != "STOP":
         raise ValueError("Incomplete weather response")
     result = json.loads("".join(p.get("text", "") for p in candidate["content"]["parts"] if not p.get("thought")))
-    return validate_line(result.get("text"), summary)
+    text = validate_line(result.get("text"), summary)
+    pack = {"text": text, "alternatives": parse_alternatives(result.get("alternatives"), summary, text, validate_line)}
+    return pack if include_alternatives else text
 
 
 def fallback_line(summary, *, slot=None, avoid=()):
@@ -143,12 +146,14 @@ def _review_line(entry, summary, now, *, avoid=()):
         entry.pop("pending_since", None)
     elif urgent or (signature == entry.get("pending_change") and entry.get("pending_count", 0) >= 1
                     and now.timestamp() - _stamp(entry.get("pending_since")) >= REVIEW_SECONDS):
-        entry.update(text=fallback_line(summary, slot=int(now.timestamp()) // PERIOD_SECONDS, avoid=(*avoid, entry.get("text"))), generated_at=now.isoformat(), status="reviewed",
-                     model=None, line_summary=summary)
+        backup = pick_alternative(entry, summary, validate_line, avoid)
+        entry.update(text=backup or fallback_line(summary, slot=int(now.timestamp()) // PERIOD_SECONDS, avoid=(*avoid, entry.get("text"))),
+                     generated_at=now.isoformat(), status="ai_backup" if backup else "reviewed",
+                     model=MODEL if backup else None, line_summary=summary)
         entry.pop("pending_change", None)
         entry.pop("pending_count", None)
         entry.pop("pending_since", None)
-        print("[ok] Local weather changed; refreshed rule-based line without AI")
+        print("[ok] Local weather changed; selected cached AI backup" if backup else "[ok] Local weather changed; refreshed rule-based line without AI")
     elif signature != entry.get("pending_change"):
         entry.update(pending_change=signature, pending_count=1, pending_since=now.isoformat())
     entry.update(summary=summary, checked_at=now.isoformat())
@@ -196,7 +201,7 @@ def refresh_local_weather_once(*, db_path, now=None, review_only=False):
         old_text = current["text"]
         _review_line(current, summary, now, avoid=(state.get("last_rule_text"),))
         if current["text"] != old_text:
-            state["last_rule_text"] = current["text"]
+            state["last_ai_text" if current.get("status") == "ai_backup" else "last_rule_text"] = current["text"]
     else:
         current = {**current, "text": fallback_line(summary, slot=slot, avoid=(state.get("last_rule_text"),)), "status": "reviewed", "generated_at": now.isoformat(),
                    "summary": summary, "line_summary": summary, "checked_at": now.isoformat(), "ai_attempted": current.get("ai_attempted", False)}
@@ -213,6 +218,7 @@ def refresh_local_weather_once(*, db_path, now=None, review_only=False):
                      summary=target_summary, line_summary=target_summary,
                      valid_from=_iso(target * PERIOD_SECONDS),
                      valid_until=_iso(min((target + 1) * PERIOD_SECONDS, _stamp(target_summary["valid_until"]))))
+        entry.update(alternatives=[], used_alternatives=[])
         # Persist the attempt before the single model call, including if interrupted.
         save_dashboard_snapshot(CACHE, state, db_path=db_path)
         try:
@@ -220,7 +226,11 @@ def refresh_local_weather_once(*, db_path, now=None, review_only=False):
             if not key: raise ValueError("Weather API key unavailable")
             recent = list(dict.fromkeys(line for line in [state.get("last_ai_text"), current.get("text"), state.get("last_rule_text")]
                                         if isinstance(line, str) and line))[-3:]
-            text, status = generate_line({**target_summary, "recent_lines": recent}, key), "generated"
+            pack = generate_line({**target_summary, "recent_lines": recent, "current_kind": weather_kind(target_summary)}, key, include_alternatives=True)
+            # Keep compatibility with older integrations returning a single line.
+            text = pack["text"] if isinstance(pack, dict) else pack
+            entry["alternatives"] = pack.get("alternatives", [])[:6] if isinstance(pack, dict) else []
+            status = "generated"
         except ERRORS as error:
             print(f"[warn] Local weather editor unavailable ({failure_reason(error)}); using rule-based line")
             text, status = entry["text"], "fallback"

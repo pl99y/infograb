@@ -46,7 +46,7 @@ function compactAreas(areas) {
 
 function cleanActivityText(value) {
   const text = String(value ?? "").trim();
-  return text.replace(/^二、\s*活動動態[:：]\s*/u, "");
+  return text.replace(/^(?:二\s*、\s*)?活動\s*動態\s*[:：]\s*/u, "");
 }
 
 function normalizeItem(item) {

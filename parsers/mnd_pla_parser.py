@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from typing import Optional
@@ -191,11 +192,11 @@ def extract_body(page_text: str) -> str:
 
 
 def extract_activity_text(body: str) -> str:
-    match = re.search(r"(二、活動動態[:：].*?)(?=\n\s*三、|\Z)", body, flags=re.S)
+    match = re.search(r"(二\s*、\s*活動\s*動態\s*[:：].*?)(?=\n\s*三\s*、|\Z)", body, flags=re.S)
     if match:
         return clean_text(match.group(1))
 
-    match = re.search(r"(活動動態[:：].*?)(?=\n\s*三、|\Z)", body, flags=re.S)
+    match = re.search(r"(活動\s*動態\s*[:：].*?)(?=\n\s*三\s*、|\Z)", body, flags=re.S)
     if match:
         return clean_text(match.group(1))
 
@@ -204,7 +205,7 @@ def extract_activity_text(body: str) -> str:
 
 
 def extract_period_raw(body: str) -> Optional[str]:
-    match = re.search(r"一、日期[:：]\s*(.*?)(?=\n\s*二、|\Z)", body, flags=re.S)
+    match = re.search(r"一\s*、\s*日期\s*[:：]\s*(.*?)(?=\n\s*二\s*、|\Z)", body, flags=re.S)
     if match:
         return clean_text(match.group(1))
     return None
@@ -256,6 +257,7 @@ def normalize_area_token(token: str) -> Optional[str]:
 
 
 def parse_areas_from_text(text: str) -> list[str]:
+    text = re.sub(r"\s+", "", unicodedata.normalize("NFKC", text))
     segment = ""
     match = re.search(r"進入(.+?)空域", text)
     if match:
@@ -285,7 +287,7 @@ def extract_intrusion_info(activity_text: str) -> tuple[Optional[int], list[str]
     if not activity_text:
         return None, []
 
-    activity_text = __import__("unicodedata").normalize("NFKC", activity_text)
+    activity_text = unicodedata.normalize("NFKC", activity_text)
     match = re.search(r"(?:其中|計|共)\s*(\d+)\s*架(?:次)?[^。；;]*?(?:進入|逾越)[^。；;]*?空域", activity_text)
     if match:
         return int(match.group(1)), parse_areas_from_text(match.group(0))
@@ -311,25 +313,15 @@ def extract_intrusion_info(activity_text: str) -> tuple[Optional[int], list[str]
 
 
 def extract_no_aircraft(body: str, activity_text: str) -> bool:
-    if "未偵獲共機" in body:
-        return True
+    # Missing aircraft figures are unknown, not an implicit zero.
+    return bool(re.search(r"未\s*偵獲\s*共機", unicodedata.normalize("NFKC", body)))
 
-    if activity_text:
-        has_aircraft = "共機" in activity_text
-        has_other_activity = (
-            "共艦" in activity_text
-            or "公務船" in activity_text
-            or "持續在臺海周邊活動" in activity_text
-        )
-        if (not has_aircraft) and has_other_activity:
-            return True
-
-    return False
 
 
 
 def extract_aircraft_total(activity_text: str, no_aircraft: bool) -> Optional[int]:
-    match = re.search(r"偵獲共機\s*(\d+)\s*架(?:次)?", activity_text)
+    activity_text = unicodedata.normalize("NFKC", activity_text)
+    match = re.search(r"偵獲\s*共機\s*(\d+)\s*架(?:\s*次)?", activity_text)
     if match:
         return int(match.group(1))
     return 0 if no_aircraft else None
@@ -337,13 +329,13 @@ def extract_aircraft_total(activity_text: str, no_aircraft: bool) -> Optional[in
 
 
 def extract_ship_total(activity_text: str) -> Optional[int]:
-    match = re.search(r"共艦\s*(\d+)\s*艘", activity_text)
+    match = re.search(r"共艦\s*(\d+)\s*艘", unicodedata.normalize("NFKC", activity_text))
     return int(match.group(1)) if match else None
 
 
 
 def extract_official_ship_total(activity_text: str) -> Optional[int]:
-    match = re.search(r"公務船\s*(\d+)\s*艘", activity_text)
+    match = re.search(r"公務船\s*(\d+)\s*艘", unicodedata.normalize("NFKC", activity_text))
     return int(match.group(1)) if match else None
 
 
@@ -374,12 +366,17 @@ def parse_mnd_pla_detail_page(url: str, html: str) -> MndPlaDailyRecord:
 
     body = extract_body(page_text)
     activity_text = extract_activity_text(body)
+    if not activity_text:
+        raise MndPlaParseError(f"Activity section could not be parsed: {url}")
     report_period_raw = extract_period_raw(body)
     period_start, period_end = extract_period_start_end(report_period_raw)
 
     no_aircraft = extract_no_aircraft(body, activity_text)
     aircraft_total = extract_aircraft_total(activity_text, no_aircraft)
+    no_aircraft = aircraft_total == 0 if aircraft_total is not None else no_aircraft
     aircraft_intrusion_total, intrusion_areas = extract_intrusion_info(activity_text)
+    if no_aircraft:
+        aircraft_intrusion_total, intrusion_areas = 0, []
     ship_total = extract_ship_total(activity_text)
     official_ship_total = extract_official_ship_total(activity_text)
     balloon_total = extract_balloon_total(body)

@@ -11,7 +11,8 @@ def _loads(value: str | None):
     if not value:
         return []
     try:
-        return json.loads(value)
+        parsed = json.loads(value)
+        return parsed if isinstance(parsed, list) else []
     except Exception:
         return []
 

@@ -7,6 +7,7 @@ from typing import Any
 from urllib.parse import urljoin
 
 import requests
+from bs4 import BeautifulSoup
 
 DEFAULT_HEADERS = {
     "User-Agent": (
@@ -249,25 +250,34 @@ def _resolve_flashscore_url(raw_name: str, primary_slug: str, link_map: dict[str
 
 
 def parse_formula1_schedule_rounds(html: str, year: int, home_links: list[str] | None = None) -> list[RoundInfo]:
-    compact = re.sub(r"\s+", " ", html)
-    pattern = re.compile(
-        r"ROUND\s*(\d+)</span>.*?group-hover/schedule-card:underline\">([^<]+)</span><span[^>]*>(\d{2}(?:\s+[A-Z]{3})?\s*-\s*\d{2}\s+[A-Z]{3})</span>",
-        re.I,
-    )
+    # Completed cards put the date before the venue. Ignore SVG flag labels.
+    page = BeautifulSoup(html, "lxml")
+    entries = {}
+    for card in page.find_all("a"):
+        for icon in card.find_all("svg"):
+            icon.decompose()
+        fields = list(card.stripped_strings)
+        marker = next((m for t in fields if (m := re.fullmatch(r"ROUND\s*(\d+)", t, re.I))), None)
+        if not marker:
+            continue
+        number = int(marker[1])
+        date_index = next((i for i, t in enumerate(fields) if _parse_date_text(t, year)[0]), None)
+        if date_index is None:
+            raise ValueError(f"Missing date for F1 round {number}")
+        candidates = [t for t in fields[fields.index(marker[0])+1:]
+                      if t != fields[date_index] and not t.upper().startswith("FORMULA 1")]
+        if not candidates:
+            raise ValueError(f"Missing venue for F1 round {number}")
+        entry = (candidates[0], fields[date_index])
+        if entries.setdefault(number, entry) != entry:
+            raise ValueError(f"Conflicting cards for F1 round {number}")
+    if sorted(entries) != list(range(1, len(entries)+1)):
+        raise ValueError("Incomplete F1 round sequence")
 
     link_map = _link_map_from_home(home_links or [])
     rounds: list[RoundInfo] = []
-    seen = set()
-
-    for m in pattern.finditer(compact):
-        round_number = int(m.group(1))
-        raw_name = m.group(2).strip()
+    for round_number, (raw_name, date_text) in entries.items():
         name = _display_name(raw_name)
-        date_text = m.group(3).strip()
-        if round_number in seen:
-            continue
-        seen.add(round_number)
-
         slug = _slugify_name(raw_name)
         start_date, end_date = _parse_date_text(date_text, year)
         rounds.append(

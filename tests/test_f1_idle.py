@@ -7,6 +7,19 @@ from scripts.export_status import f1_live_status
 
 
 class F1IdleTests(unittest.TestCase):
+    def test_calendar_cards(self):
+        from services.f1.rounds import parse_formula1_schedule_rounds as parse
+        cards = ("<a><span>ROUND 1</span><svg><title>Flag</title></svg>"
+                 "<span>30 Oct - 01 Nov</span><span>Mexico</span></a>"
+                 "<a><span>ROUND 2</span><span>Abu Dhabi</span><span>04 - 06 Dec</span></a>")
+        rounds = parse(cards, 2026)
+        self.assertEqual(rounds[0].end_date, "2026-11-01")
+        self.assertEqual(rounds[1].name, "Abu Dhabi Grand Prix")
+        with self.assertRaises(ValueError):
+            parse(cards.replace("ROUND 2", "ROUND 3"), 2026)
+        with self.assertRaises(ValueError):
+            parse(cards.replace("04 - 06 Dec", "unknown"), 2026)
+
     def test_flashscore_field_delimiters(self):
         from services.f1.xfeed import _record_to_dict
         self.assertEqual(_record_to_dict("AA\u00f7123\u00acBB\u00f7race"), {"AA": "123", "BB": "race"})

@@ -83,6 +83,17 @@ def collect_snapshot(
     collect(attempts, filename, fetch)
 
 
+def collect_f1(db_path: str) -> dict:
+    payload = fetch_f1_live_payload(db_path=db_path)
+    # The legacy overview may point to an unrelated race in the off-season.
+    if payload.get("mode") == "live" and payload.get("source") == "live_feed":
+        try:
+            fetch_f1_live_once(db_path=db_path)
+        except Exception as exc:
+            print(f"[warn] F1 snapshot collection failed ({type(exc).__name__})")
+    return payload
+
+
 def fetch_all(skip_fetch: bool) -> dict:
     attempts = {}
     if skip_fetch:
@@ -104,18 +115,13 @@ def fetch_all(skip_fetch: bool) -> dict:
         split={"weather_alerts.json": "weather", "disaster_ongoing.json": "disaster"},
     )
     collect(attempts, "telegram.json", lambda: fetch_telegram_once(db_path=db_path), evidence=("sources_processed",))
-    # Keep the existing SQLite snapshot collection; the published live feed has its own status.
-    try:
-        fetch_f1_live_once(db_path=db_path)
-    except Exception as exc:
-        print(f"[warn] F1 snapshot collection failed ({type(exc).__name__})")
     collect(attempts, "news_timeline_latest.json", lambda: fetch_news_timeline_once(db_path=db_path), evidence=("items_found",))
     collect_snapshot(
         attempts, "news_hotsearch_latest.json", lambda: fetch_hotsearch_bundle(db_path=db_path), hotsearch_status, db_path=db_path,
     )
     collect(attempts, "focus_latest.json", lambda: {"status": "success" if (get_focus(db_path=db_path).get("text") or get_focus(db_path=db_path).get("status") == "quiet") else "failed"})
     collect_snapshot(
-        attempts, "f1_live.json", lambda: fetch_f1_live_payload(db_path=db_path), f1_live_status, db_path=db_path,
+        attempts, "f1_live.json", lambda: collect_f1(db_path), f1_live_status, db_path=db_path,
     )
     collect(attempts, "history_today.json", lambda: refresh_history_once(db_path=db_path, retry_only=True))
     return attempts

@@ -45,7 +45,7 @@ function titleCase(value) {
 }
 
 function typeLabel(eventType) {
-  const m = { earthquake: "地震", tsunami: "海啸", volcano: "火山", typhoon: "台风", flood: "洪水" };
+  const m = { earthquake: "地震", tsunami: "海啸", volcano: "火山", typhoon: "台风", flood: "洪水", wildfire: "森林火灾", drought: "干旱" };
   return m[eventType] || eventType || "灾害";
 }
 
@@ -111,7 +111,7 @@ function officialUrl(item) {
       TSUNAMI_URL,
     );
   }
-  if (eventType === "flood") {
+  if (["flood", "wildfire", "drought"].includes(eventType)) {
     return firstNonEmpty(
       item?.official_link,
       payload?.official_link,
@@ -186,10 +186,10 @@ function buildInlineFacts(item) {
     pushFact("VRP", formatMetric(payload.vrp_mw, " MW"));
     pushFact("传感器", firstNonEmpty(item.source_secondary, payload.sensor));
     pushFact("距离", formatMetric(payload.distance_km, " km"));
-  } else if (type === "flood") {
+  } else if (["flood", "wildfire", "drought"].includes(type)) {
     pushFact("地区", firstNonEmpty(item.display_zh?.region, item.location_text, payload?.raw?.country, item.summary));
     pushFact("等级", titleCase(item.severity_level || payload.alertlevel));
-    pushFact("状态", payload.stale ? "待复核" : payload.pending_review ? "等待定期复核" : "洪水预警");
+    pushFact("状态", payload.stale ? "待复核" : typeLabel(type) + "预警");
     if (payload.checked_at) pushFact("上次核验", formatAbsoluteLocalDateTime(payload.checked_at));
   } else if (type === "typhoon") {
     pushFact("类型", firstNonEmpty(payload.item_type, item.source_secondary));
@@ -243,7 +243,7 @@ export function renderDisasterPane(items = []) {
     return `
       <div class="disaster-pane-empty">
         <div class="disaster-pane-empty-title">当前暂无自然灾害项</div>
-        <div class="disaster-pane-empty-subtitle">地震、海啸、火山、台风、洪水会显示在这里。</div>
+        <div class="disaster-pane-empty-subtitle">地震、海啸、火山、台风、洪水、森林火灾和干旱会显示在这里。</div>
       </div>
     `;
   }
@@ -254,7 +254,7 @@ export function renderDisasterPane(items = []) {
     const title = firstNonEmpty(item?.display_zh?.title, item?.title, `${typeLabel(eventType)}事件`);
     const subtitle = buildSubtitle(item);
     const source = firstNonEmpty(item?.source_primary, item?.source, item?.payload?.source);
-    const latestTime = eventType === "flood" ? item.occurred_at : displayTime(item);
+    const latestTime = ["flood", "wildfire", "drought"].includes(eventType) ? item.occurred_at : displayTime(item);
     const sevClass = severityClass(level);
     const cardUrl = officialUrl(item);
     const cardUrlAttr = cardUrl ? ` data-card-url="${escapeHtml(cardUrl)}" tabindex="0" role="link"` : "";

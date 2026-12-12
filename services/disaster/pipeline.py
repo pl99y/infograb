@@ -13,7 +13,7 @@ from parsers.disaster_parser import (
     parse_natural_hazard_payloads,
     parse_weather_alerts_payloads,
 )
-from services.disaster.floods import reconcile, retain
+from services.disaster.floods import fetch_long_events, retain
 from services.disaster.ongoing import rebuild_disaster_ongoing_from_events
 from storage import (
     get_connection,
@@ -52,11 +52,11 @@ def _replace_weather_alerts(con, records: list[dict], fetched_at: str | None) ->
     return saved
 
 
-def _replace_disaster_events(con, records: list[dict], fetched_at: str | None, *, floods_only=False) -> int:
-    if floods_only:
-        con.execute("DELETE FROM disaster_events WHERE event_type='flood'")
-    else:
-        con.execute("DELETE FROM disaster_events")
+def _replace_disaster_events(con, records: list[dict], fetched_at: str | None, *, gdacs=False) -> int:
+    if gdacs:
+        con.execute("DELETE FROM disaster_events WHERE source_primary='GDACS'")
+    elif records:
+        con.execute("DELETE FROM disaster_events WHERE source_primary!='GDACS'")
     saved = 0
     for rec in records:
         upsert_disaster_event(
@@ -87,7 +87,7 @@ def _replace_disaster_events(con, records: list[dict], fetched_at: str | None, *
 
 
 def _count_event_types(records: list[dict[str, Any]]) -> dict[str, int]:
-    counts = {"earthquake": 0, "tsunami": 0, "volcano": 0, "typhoon": 0, "flood": 0}
+    counts = {"earthquake": 0, "tsunami": 0, "volcano": 0, "typhoon": 0, "flood": 0, "wildfire": 0, "drought": 0}
     for rec in records:
         event_type = rec.get("event_type")
         if event_type in counts:
@@ -127,7 +127,6 @@ def refresh_natural_hazards_once(*, db_path: str = "app.db") -> dict:
     raw = None
     try:
         raw = fetch_natural_hazard_payloads()
-        reconcile(raw, db_path)
         parsed = parse_natural_hazard_payloads(raw)
     except Exception as exc:
         logger.exception("Natural hazards refresh failed before DB write")
@@ -152,12 +151,11 @@ def refresh_natural_hazards_once(*, db_path: str = "app.db") -> dict:
             weather_status = "success" if not weather_errors else "partial"
 
         empty = not disaster_records
-        retain(con, disaster_records, raw.get("flood_coverage"), fetched_at)
-        disaster_saved = _replace_disaster_events(con, disaster_records, fetched_at, floods_only=empty)
+        disaster_saved = _replace_disaster_events(con, disaster_records, fetched_at)
         if not empty:
             disaster_status = "success" if not disaster_errors else "partial"
         else:
-            disaster_errors = list(disaster_errors) + ["no fresh disaster records; preserved non-flood records"]
+            disaster_errors = list(disaster_errors) + ["no fresh disaster records; preserved previous records"]
             disaster_status = "partial"
 
         record_fetch_run(
@@ -250,7 +248,6 @@ def fetch_disaster_once(*, db_path: str = "app.db") -> dict:
     raw = None
     try:
         raw = fetch_disaster_payloads()
-        reconcile(raw, db_path)
         parsed = parse_disaster_payloads(raw)
     except Exception as exc:
         logger.exception("Disaster fetch failed before DB write")
@@ -264,12 +261,11 @@ def fetch_disaster_once(*, db_path: str = "app.db") -> dict:
     con = get_connection(db_path)
     try:
         empty = not records
-        retain(con, records, raw.get("flood_coverage"), fetched_at)
-        saved = _replace_disaster_events(con, records, fetched_at, floods_only=empty)
+        saved = _replace_disaster_events(con, records, fetched_at)
         if not empty:
             status = "success" if not errors else "partial"
         else:
-            errors = list(errors) + ["no fresh disaster records; preserved non-flood records"]
+            errors = list(errors) + ["no fresh disaster records; preserved previous records"]
             status = "partial"
 
         record_fetch_run(
@@ -296,3 +292,25 @@ def fetch_disaster_once(*, db_path: str = "app.db") -> dict:
         "fetched_at": fetched_at,
         "ongoing": ongoing_stats,
     }
+
+def refresh_gdacs_once(*, db_path):
+    """The six-hour job owns GDACS rows. Fast jobs keep them intact."""
+    initialize_database(db_path)
+    stamp, records, coverage, errors = fetch_long_events()
+    con = get_connection(db_path)
+    try:
+        with con:
+            fresh = len(records)
+            retain(con, records, coverage, stamp)
+            saved = _replace_disaster_events(con, records, stamp, gdacs=True)
+            status = "partial" if errors else "success"
+            record_fetch_run(con=con, source_id=None, source_name="Disaster/GDACS",
+                             started_at=stamp, finished_at=stamp, status=status,
+                             items_found=fresh, new_items=saved, error_message=" | ".join(errors))
+            con.execute("DELETE FROM dashboard_snapshots WHERE name='gdacs_search_v1'")
+    finally:
+        con.close()
+    rebuild_disaster_ongoing_from_events(db_path=db_path)
+    if errors:
+        print("[warn] " + " | ".join(errors))
+    return {"status": status, "events_found": fresh, "errors": errors}

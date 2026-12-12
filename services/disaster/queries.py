@@ -120,7 +120,7 @@ def _keep_disaster_item(item: dict) -> bool:
             ref_dt is not None and ref_dt >= now_utc - timedelta(days=7)
         )
 
-    if event_type == "flood":
+    if event_type in {"flood", "wildfire", "drought"}:
         payload = item.get("payload") or {}
         checked = _parse_dt(payload.get("checked_at"))
         return bool(item.get("source_primary") == "GDACS" and status in {"active", "stale"}

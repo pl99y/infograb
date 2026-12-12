@@ -1,10 +1,11 @@
-"""Quarter-hour GDACS RSS and bounded historical flood searches."""
+"""Long-cycle GDACS feeds for floods, wildfires and droughts."""
 from datetime import timedelta, timezone
 from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
 
 import requests
 
+KINDS = {"FL": "flood", "WF": "wildfire", "DR": "drought"}
 XML = "https://www.gdacs.org/contentdata/xml/rss_7d.xml"
 SEARCH = "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH"
 
@@ -38,10 +39,10 @@ def gdacs_xml(content):
         raise ValueError("Missing GDACS metadata")
     for item in items:
         fields = {n.tag.split("}")[-1]: (n.text or "").strip() for n in item}
-        if fields.get("eventtype") != "FL" or not fields.get("eventid"):
+        if fields.get("eventtype") not in KINDS or not fields.get("eventid"):
             continue
         row = {k: fields.get(k) for k in ("eventid", "eventtype", "episodeid", "iscurrent",
-                                          "country", "glide", "alertlevel", "title")}
+                                          "country", "glide", "alertlevel", "title", "severity")}
         for key in ("fromdate", "todate", "datemodified"):
             row[key] = _date(fields.get(key))
         point = fields.get("point", "").split()
@@ -61,10 +62,10 @@ def read_feed(fn):
 def xml_feed():
     return read_feed(lambda: gdacs_xml(_get(XML)))
 
-def search_floods(today):
+def search_hazards(today):
     """Split saturated date windows so a capped response never implies closure."""
     def window(start, end, depth=0):
-        url = (f"{SEARCH}?eventlist=FL&fromdate={start}&todate={end}"
+        url = (f"{SEARCH}?eventlist=FL;WF;DR&fromdate={start}&todate={end}"
                "&alertlevel=red;orange")
         response = requests.get(url, timeout=(4, 25))
         response.raise_for_status()
@@ -80,8 +81,8 @@ def search_floods(today):
         result = []
         for feature in rows:
             row = feature.get("properties") if isinstance(feature, dict) else None
-            if not isinstance(row, dict) or row.get("eventtype") != "FL" or not row.get("eventid"):
-                raise ValueError("Invalid GDACS flood")
+            if not isinstance(row, dict) or row.get("eventtype") not in KINDS or not row.get("eventid"):
+                raise ValueError("Invalid GDACS event")
             result.append(feature)
         return result
 

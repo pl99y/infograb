@@ -289,9 +289,6 @@ def parse_natural_hazard_payloads(raw: dict) -> dict:
     disaster_events: list[dict] = []
     disaster_events.extend(_parse_usgs_quakes(raw, fetched_at, min_mag=5.0))
     disaster_events.extend(_parse_mirova_volcano(raw, fetched_at, allowed_levels={"extreme", "very_high", "high"}))
-    from services.disaster.floods import parse_floods
-    floods, flood_errors = parse_floods(raw, fetched_at, _parse_gdacs_flood)
-    disaster_events.extend(floods)
     disaster_events.extend(_parse_tsunami_homepage(raw.get("tsunami_home", {}), fetched_at))
 
     typhoon_events, typhoon_errors = _parse_typhoon_adapter(raw, fetched_at)
@@ -313,7 +310,7 @@ def parse_natural_hazard_payloads(raw: dict) -> dict:
                 "jtwc_abio",
                 "jtwc_abpw",
             ],
-        ) + list(typhoon_errors) + flood_errors,
+        ) + list(typhoon_errors),
     }
 
 
@@ -756,28 +753,7 @@ def _parse_mirova_volcano(raw: dict, fetched_at: str, *, allowed_levels: set[str
 
 
 # -----------------------------------------------------------------------------
-# flood (GDACS API, current/near-current only)
-# -----------------------------------------------------------------------------
-
-def _gdacs_is_flood(node: dict[str, Any]) -> bool:
-    flat = _flatten_event_dict(node)
-    candidates = [
-        _norm_text(_pick_first(flat, ["eventtype", "eventType", "event_type"])),
-        _norm_text(_pick_first(flat, ["type", "hazard", "hazardType"])),
-        _norm_text(_pick_first(flat, ["category", "categoryCode"])),
-        _norm_text(_pick_first(flat, ["eventname", "title", "name"])),
-    ]
-    for value in candidates:
-        upper = value.upper()
-        lower = value.lower()
-        if upper == "FL" or ":FL" in upper:
-            return True
-        if "flood" in lower:
-            return True
-    return False
-
-
-
+# GDACS long-cycle events
 def _gdacs_alert_level(value: Any) -> str:
     text = _norm_text(value).strip().lower()
     if not text:
@@ -794,9 +770,9 @@ def _gdacs_alert_level(value: Any) -> str:
 
 
 
-def _build_gdacs_report_url(event_id: str, episode_id: str) -> str:
+def _build_gdacs_report_url(event_id: str, episode_id: str, code: str) -> str:
     if event_id and episode_id:
-        return f"https://www.gdacs.org/report.aspx?eventid={event_id}&episodeid={episode_id}&eventtype=FL"
+        return f"https://www.gdacs.org/report.aspx?eventid={event_id}&episodeid={episode_id}&eventtype={code}"
     return GDACS_ALERTS_URL
 
 
@@ -839,20 +815,16 @@ def _extract_gdacs_point(node: Any) -> tuple[float | None, float | None]:
 
 
 
-def _parse_gdacs_flood(raw: dict, fetched_at: str) -> list[dict]:
-    data = _safe_json(raw.get("gdacs_events_api", {}))
-    if data is None:
-        return []
-
-    out: list[dict] = []
-    seen_keys: set[str] = set()
-    for node in _iter_candidate_dicts(data):
-        if not isinstance(node, dict):
-            continue
-        if not _gdacs_is_flood(node):
-            continue
-
+def parse_gdacs_events(data, fetched_at: str) -> list[dict]:
+    from collectors.flood_feeds import KINDS
+    out = []
+    seen_keys = set()
+    for node in data:
         flat = _flatten_event_dict(node)
+        code = flat.get("eventtype")
+        if code not in KINDS:
+            continue
+        kind = KINDS[code]
         event_id = _norm_text(_pick_first(flat, ["eventid", "eventId"]))
         episode_id = _norm_text(_pick_first(flat, ["episodeid", "episodeId"]))
         alert_level = _gdacs_alert_level(_pick_first(flat, ["alertlevel", "alertLevel", "level", "severity"]))
@@ -876,7 +848,7 @@ def _parse_gdacs_flood(raw: dict, fetched_at: str) -> list[dict]:
             continue
 
         url_map = _extract_gdacs_url_map(_pick_first(flat, ["url", "reporturl", "reportURL", "detailurl", "detailURL", "link"]))
-        report_url = url_map.get("report") or _build_gdacs_report_url(event_id, episode_id)
+        report_url = url_map.get("report") or _build_gdacs_report_url(event_id, episode_id, code)
         geometry_url = url_map.get("geometry")
         details_url = url_map.get("details")
 
@@ -897,8 +869,10 @@ def _parse_gdacs_flood(raw: dict, fetched_at: str) -> list[dict]:
                             countries.append(name)
             country = ", ".join(countries)
 
+        country = ", ".join(part.strip() for part in country.split(",") if part.strip())
+        title = re.sub(r",\s*,", ",", title)
         if not title:
-            title = f"Flood in {country}" if country else "Flood"
+            title = f"{kind.title()} in {country}" if country else kind.title()
         location = country or title
 
         lat, lon = _extract_gdacs_point(node)
@@ -906,13 +880,14 @@ def _parse_gdacs_flood(raw: dict, fetched_at: str) -> list[dict]:
             lat = _to_float(_pick_first(flat, ["lat", "latitude", "centerlat", "y"]))
             lon = _to_float(_pick_first(flat, ["lon", "lng", "longitude", "centerlon", "x"]))
 
-        dedupe_key = _sha1(f"FL|GDACS|{event_id or title}")
+        dedupe_key = _sha1(f"{code}|GDACS|{event_id or title}")
         if dedupe_key in seen_keys:
             continue
         seen_keys.add(dedupe_key)
 
         payload = {
             "eventid": event_id,
+            "eventtype": code,
             "episodeid": episode_id,
             "alertlevel": alert_level,
             "report_url": report_url,
@@ -926,8 +901,8 @@ def _parse_gdacs_flood(raw: dict, fetched_at: str) -> list[dict]:
 
         out.append(
             {
-                "event_family": "instant",
-                "event_type": "flood",
+                "event_family": "ongoing",
+                "event_type": kind,
                 "severity_level": alert_level,
                 "severity_color": alert_level,
                 "title": title,

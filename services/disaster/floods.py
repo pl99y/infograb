@@ -1,24 +1,9 @@
-"""Use live RSS observations between six-hour GDACS reconciliations."""
+"""Merge GDACS feeds once per long dashboard run."""
 from datetime import datetime, timedelta, timezone
 import json
 
-from collectors.flood_feeds import read_feed, search_floods
-from storage import get_dashboard_snapshot, save_dashboard_snapshot
-
-KEY = "gdacs_search_v1"
-
-
-def reconcile(raw, db_path):
-    now = datetime.fromisoformat(raw["fetched_at"]).astimezone(timezone.utc)
-    slot = int(now.timestamp()) // 21600
-    memo = get_dashboard_snapshot(KEY, db_path=db_path) or {}
-    if memo.get("slot") != slot:
-        response = read_feed(lambda: search_floods(now.date()))
-        memo = dict(slot=slot, checked_at=raw["fetched_at"], **response)
-        save_dashboard_snapshot(KEY, memo, db_path=db_path)
-        print("[ok] GDACS SEARCH completed" if response["ok"] else
-              "[warn] GDACS SEARCH failed: " + response["error"])
-    raw["gdacs_search"] = memo
+from collectors.flood_feeds import KINDS, read_feed, search_hazards, xml_feed
+from parsers.disaster_parser import parse_gdacs_events
 
 
 def _rank(row):
@@ -28,10 +13,14 @@ def _rank(row):
     return (int(episode) if episode.isdigit() else 0, modified, closed)
 
 
-def parse_floods(raw, stamp, parse_gdacs):
-    xml = raw.get("gdacs_xml") or {}
-    search = raw.get("gdacs_search") or {}
-    fresh_search = search.get("ok") and search.get("checked_at") == stamp
+def fetch_long_events():
+    now = datetime.now(timezone.utc)
+    xml = xml_feed()
+    search = read_feed(lambda: search_hazards(now.date()))
+    return combine(xml, search, now.isoformat())
+
+
+def combine(xml, search, stamp):
     errors = []
     latest = {}
     for name, feed in (("SEARCH", search), ("XML", xml)):
@@ -40,28 +29,25 @@ def parse_floods(raw, stamp, parse_gdacs):
             continue
         for feature in feed["data"]:
             row = feature.get("properties", feature)
-            key = str(row["eventid"])
+            key = (KINDS[row["eventtype"]], str(row["eventid"]))
             rank = _rank(row)
-            if key not in latest or rank >= latest[key][0]:
+            if key not in latest or rank > latest[key][0]:
                 latest[key] = rank, name, feature
-    # Cached SEARCH can veto a superseded XML episode, but cannot renew or
-    # resurrect an alert that disappeared or closed after the last search.
-    observations = {k: v for k, v in latest.items() if v[1] == "XML" or fresh_search}
-    raw["flood_coverage"] = dict(complete=bool(fresh_search), observed=set(observations),
-                                 degraded=bool(errors))
-    block = {"ok": True, "data": [v[2] for v in observations.values()]}
-    events = parse_gdacs({"gdacs_events_api": block}, stamp)
+    coverage = dict(complete=bool(search.get("ok")), observed=set(latest))
+    events = parse_gdacs_events([v[2] for v in latest.values()], stamp)
     for event in events:
-        event["payload"].update(checked_at=stamp, feed=latest[str(event["external_id"])][1])
-    return events, errors
+        key = (event["event_type"], str(event["external_id"]))
+        event["payload"].update(checked_at=stamp, feed=latest[key][1])
+    return stamp, events, coverage, errors
 
 
 def retain(con, events, coverage, stamp):
-    if not coverage or coverage["complete"]:
+    if coverage["complete"]:
         return
-    for row in con.execute("SELECT * FROM disaster_events WHERE event_type='flood' AND source_primary='GDACS'"):
+    # Absence in a short RSS window cannot close a long-running event.
+    for row in con.execute("SELECT * FROM disaster_events WHERE source_primary='GDACS'"):
         old = dict(row)
-        if str(old["external_id"]) in coverage["observed"]:
+        if (old["event_type"], str(old["external_id"])) in coverage["observed"]:
             continue
         payload = json.loads(old["payload_json"] or "{}")
         if payload.get("is_current") is not True or old["severity_level"] not in {"red", "orange"}:
@@ -71,7 +57,6 @@ def retain(con, events, coverage, stamp):
         except (KeyError, ValueError, TypeError):
             continue
         if timedelta() <= age <= timedelta(hours=72):
-            stale = coverage["degraded"] or age >= timedelta(hours=6) or payload.get("stale", False)
-            payload.update(stale=stale, pending_review=True)
-            old.update(payload=payload, status="stale" if stale else "active")
+            payload["stale"] = True
+            old.update(payload=payload, status="stale")
             events.append(old)

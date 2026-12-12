@@ -1,7 +1,7 @@
 import { setError, setLoading } from "../../core/dom.js?v=46";
 import { renderFreshness } from "../../core/export-meta.js?v=63";
 import { renderWeatherPane } from "./render-weather.js?v=53";
-import { renderDisasterPane } from "./render-disaster.js?v=65";
+import { renderDisasterPane } from "./render-disaster.js?v=66";
 
 const DISASTER_TAB_KEY = "ig_disaster_tab";
 
@@ -51,7 +51,7 @@ function severityRank(level) {
 }
 
 function normalizeDisasters(items) {
-  const allowed = new Set(["earthquake", "tsunami", "volcano", "typhoon", "flood"]);
+  const allowed = new Set(["earthquake", "tsunami", "volcano", "typhoon", "flood", "wildfire", "drought"]);
   return sortByPrimaryTimeDesc(
     normalizeArray(items)
       .filter((item) => item && allowed.has(String(item.event_type || "").toLowerCase()))

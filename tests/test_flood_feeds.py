@@ -4,11 +4,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from unittest.mock import patch
-from collectors.flood_feeds import gdacs_xml, search_floods
-from parsers.disaster_parser import _parse_gdacs_flood
-from services.disaster.floods import parse_floods, retain, reconcile
-from services.disaster.ongoing import rebuild_disaster_ongoing_from_events
-from services.disaster.pipeline import _replace_disaster_events
+from collectors.flood_feeds import gdacs_xml, search_hazards
+from services.disaster.floods import combine
+from services.disaster.pipeline import _replace_disaster_events, refresh_gdacs_once
 from services.disaster.queries import get_disaster_ongoing_groups
 from storage import initialize_database, get_connection
 
@@ -23,22 +21,13 @@ class FloodTests(unittest.TestCase):
         self.db = str(Path(temp.name) / "test.db")
         initialize_database(self.db)
 
-    def cycle(self, api=None, xml=None, age=0, cached=False):
+    def cycle(self, api=None, xml=None, age=0):
         stamp = (self.now - timedelta(hours=age)).isoformat()
-        raw = {}
-        if api is not None:
-            raw["gdacs_search"] = dict(ok=True, data=api, checked_at="earlier" if cached else stamp)
-        if xml is not None:
-            raw["gdacs_xml"] = dict(ok=True, data=xml)
-        events, _ = parse_floods(raw, stamp, _parse_gdacs_flood)
-        con = get_connection(self.db)
-        try:
-            retain(con, events, raw["flood_coverage"], stamp)
-            _replace_disaster_events(con, events, stamp)
-            con.commit()
-        finally:
-            con.close()
-        rebuild_disaster_ongoing_from_events(db_path=self.db)
+        def feed(items):
+            return {"ok": items is not None, "data": items}
+        result = combine(feed(xml), feed(api), stamp)
+        with patch("services.disaster.pipeline.fetch_long_events", return_value=result):
+            refresh_gdacs_once(db_path=self.db)
         return get_disaster_ongoing_groups(db_path=self.db)
 
     def test_active_only_and_latest(self):
@@ -48,12 +37,28 @@ class FloodTests(unittest.TestCase):
         self.assertFalse(self.cycle([], [dict(active, alertlevel="Green")]))
         self.assertFalse(self.cycle([], [dict(active, iscurrent=None)]))
 
-    def test_xml_gap_until_review(self):
-        row = self.cycle([ALERT], [], age=1)[0]
-        held = self.cycle([ALERT], [], cached=True)[0]
-        self.assertEqual(row["payload"]["checked_at"], held["payload"]["checked_at"])
-        self.assertTrue(held["payload"]["pending_review"])
+    def test_separate_types_and_links(self):
+        rows = self.cycle([dict(ALERT, eventtype=k) for k in ("FL", "WF", "DR")], [])
+        self.assertEqual({r["event_type"] for r in rows}, {"flood", "wildfire", "drought"})
+        for r in rows:
+            self.assertIn("eventtype=" + r["payload"]["eventtype"], r["official_link"])
         self.assertFalse(self.cycle([], []))
+
+    def test_independent_writes(self):
+        stamp = self.now.isoformat()
+        con = get_connection(self.db)
+        quake = dict(event_type="earthquake", source_primary="USGS", title="Test",
+                     occurred_at=stamp, dedupe_key="EQ1", payload={"mag": 6})
+        with con:
+            _replace_disaster_events(con, [quake], stamp)
+        try:
+            self.cycle([dict(ALERT, eventtype="DR")], [])
+            with con:
+                _replace_disaster_events(con, [quake], stamp)
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM disaster_events").fetchone()[0], 2)
+            self.assertEqual(len(self.cycle([], [])), 1)
+        finally:
+            con.close()
 
     def test_outage_expiry(self):
         self.cycle([ALERT], age=71)
@@ -65,7 +70,7 @@ class FloodTests(unittest.TestCase):
     def test_closed_not_replayed(self):
         self.cycle([ALERT])
         self.assertFalse(self.cycle(xml=[dict(ALERT, iscurrent=False)]))
-        self.assertFalse(self.cycle([ALERT], [], cached=True))
+        self.assertFalse(self.cycle(xml=[]))
 
     def test_xml(self):
         xml = b'<rss xmlns:g="urn:gdacs"><channel><item><g:eventtype>FL</g:eventtype><g:eventid>42</g:eventid><g:alertlevel>Orange</g:alertlevel><g:iscurrent>true</g:iscurrent></item></channel></rss>'
@@ -73,16 +78,11 @@ class FloodTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             gdacs_xml(b"<rss/>")
 
-    @patch("services.disaster.floods.search_floods", return_value=[])
-    def test_four_slots(self, fetch):
-        for hour in range(24):
-            reconcile({"fetched_at": self.now.replace(hour=hour).isoformat()}, self.db)
-        self.assertEqual(fetch.call_count, 4)
-
     @patch("collectors.flood_feeds.requests.get")
     def test_search_cap(self, fetch):
         fetch.return_value.json.side_effect = [{"features": [ALERT]*100},
             {"features": [{"properties": ALERT}]}, {"features": []}]
-        self.assertEqual(len(search_floods(self.now.date())), 1)
+        self.assertEqual(len(search_hazards(self.now.date())), 1)
         self.assertEqual(fetch.call_count, 3)
+        self.assertIn("eventlist=FL;WF;DR", fetch.call_args.args[0])
         self.assertIn("alertlevel=red;orange", fetch.call_args.args[0])

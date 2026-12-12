@@ -4,7 +4,6 @@ import json
 from datetime import datetime, timezone
 
 import requests
-from collectors.flood_feeds import xml_feed
 
 REQUEST_HEADERS = {
     "User-Agent": (
@@ -173,7 +172,6 @@ def fetch_natural_hazard_payloads() -> dict:
     payload.update(_fetch_wmo_payloads())
     payload.update(_fetch_usgs_payload())
     payload.update(_fetch_mirova_payload())
-    payload["gdacs_xml"] = xml_feed()
     payload.update(_fetch_tsunami_payload())
     payload.update(_fetch_typhoon_payload())
     return payload
@@ -198,7 +196,6 @@ def fetch_disaster_payloads() -> dict:
         "usgs_map": payload.get("usgs_map", {}),
         "usgs_earthquakes": payload.get("usgs_earthquakes", {}),
         "mirova_nrt": payload.get("mirova_nrt", {}),
-        "gdacs_xml": payload["gdacs_xml"],
         "tsunami_home": payload.get("tsunami_home", {}),
         "tsunami_ntwc_atom": payload.get("tsunami_ntwc_atom", {}),
         "tsunami_ptwc_atom": payload.get("tsunami_ptwc_atom", {}),

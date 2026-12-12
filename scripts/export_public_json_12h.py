@@ -13,6 +13,7 @@ DATA_DIR = Path(os.environ.get("INFOGRAB_DATA_DIR", str(PROJECT_ROOT / "docs" / 
 sys.path.insert(0, str(PROJECT_ROOT))
 os.chdir(PROJECT_ROOT)
 
+from services.disaster.pipeline import refresh_gdacs_once
 from scripts.runtime_maintenance import compact_database_if_needed  # noqa: E402
 from storage import (  # noqa: E402
     cleanup_old_data,
@@ -58,6 +59,7 @@ def fetch_all(skip_fetch: bool) -> dict:
         attempts, "space_weather", lambda: fetch_space_weather_once(db_path=db_path),
         split={"space_weather_alerts.json": "alerts", "space_weather_forecast.json": "forecast"},
     )
+    collect(attempts, "GDACS", lambda: refresh_gdacs_once(db_path=db_path))
     collect(attempts, "space_launches_latest.json", lambda: fetch_space_launches_once(db_path=db_path))
     collect(attempts, "mnd_pla_dashboard.json", lambda: fetch_mnd_pla_once(limit=7, db_path=db_path))
     collect(attempts, "public_health_latest.json", lambda: fetch_public_health_once(db_path=db_path))

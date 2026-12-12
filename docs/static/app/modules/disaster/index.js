@@ -1,7 +1,7 @@
 import { setError, setLoading } from "../../core/dom.js?v=46";
 import { renderFreshness } from "../../core/export-meta.js?v=63";
 import { renderWeatherPane } from "./render-weather.js?v=53";
-import { renderDisasterPane } from "./render-disaster.js?v=64";
+import { renderDisasterPane } from "./render-disaster.js?v=65";
 
 const DISASTER_TAB_KEY = "ig_disaster_tab";
 
@@ -56,7 +56,7 @@ function normalizeDisasters(items) {
     normalizeArray(items)
       .filter((item) => item && allowed.has(String(item.event_type || "").toLowerCase()))
       .map((item) => {
-        const primaryTime = item.occurred_at || item.started_at || item.published_at || (item.source_primary === "ReliefWeb" ? "" : item.updated_at || item.fetched_at || "");
+        const primaryTime = item.occurred_at || item.started_at || item.published_at || item.updated_at || item.fetched_at || "";
         return {
           ...item,
           summary: item.summary || item.location_text || "",

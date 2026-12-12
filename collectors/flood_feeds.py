@@ -1,17 +1,12 @@
-"""Public disaster feeds. Track humanitarian cases separately from hazard alerts."""
-from datetime import datetime, timezone
+"""Quarter-hour GDACS RSS and bounded historical flood searches."""
+from datetime import timedelta, timezone
 from email.utils import parsedate_to_datetime
-import re
 import xml.etree.ElementTree as ET
-from urllib.parse import urljoin
 
-from bs4 import BeautifulSoup
 import requests
 
 XML = "https://www.gdacs.org/contentdata/xml/rss_7d.xml"
-RW = "https://reliefweb.int/disasters"
-FILTER = "?view=ongoing&advanced-search=%28TY4611.TY4624%29"
-GLIDE = re.compile(r"(?:FL|FF)-\d{4}-\d{6}-[A-Z]{3}")
+SEARCH = "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH"
 
 
 def _get(url):
@@ -56,48 +51,6 @@ def gdacs_xml(content):
     return rows
 
 
-def relief_page(content, dates):
-    page = BeautifulSoup(content, "lxml", from_encoding="utf-8")
-    articles = page.select("article")
-    if not articles:
-        raise ValueError("Missing ReliefWeb disaster list")
-    cases = {}
-    for article in articles:
-        link = article.select_one("h3 a[href]")
-        status = article.select_one("dd.rw-entity-meta__tag-value--status")
-        if not link or not status:
-            raise ValueError("Unknown ReliefWeb article structure")
-        url = urljoin(RW, link["href"])
-        code = url.rstrip("/").split("/")[-1].upper()
-        if not GLIDE.fullmatch(code) or url != "https://reliefweb.int/disaster/" + code.lower():
-            continue
-        if status.get_text(strip=True) != "Ongoing":
-            continue
-        title = link.get_text(" ", strip=True)
-        cases[code] = dict(title=title, url=url, start=dates.get(url), country=title.split(":")[0])
-    return cases, bool(page.select_one('a[rel="next"]'))
-
-
-def reliefweb():
-    # Status comes from the list. RSS supplies dates only, never evidence of activity.
-    dates = {}
-    try:
-        items = _items(_get(RW + "/rss.xml" + FILTER))
-        dates = {i.findtext("link"): _date(i.findtext("pubDate")) for i in items}
-    except (requests.RequestException, ValueError, ET.ParseError):
-        pass
-    cases = {}
-    for page in range(4):
-        url = RW + FILTER + (f"&page={page}" if page else "")
-        rows, more = relief_page(_get(url), dates)
-        if page and rows and rows.keys() <= cases.keys():
-            raise ValueError("Duplicate ReliefWeb page")
-        cases.update(rows)
-        if not more:
-            return cases
-    raise ValueError("Incomplete ReliefWeb pagination")
-
-
 def read_feed(fn):
     try:
         return {"ok": True, "data": fn()}
@@ -107,3 +60,29 @@ def read_feed(fn):
 
 def xml_feed():
     return read_feed(lambda: gdacs_xml(_get(XML)))
+
+def search_floods(today):
+    """Split saturated date windows so a capped response never implies closure."""
+    def window(start, end, depth=0):
+        url = (f"{SEARCH}?eventlist=FL&fromdate={start}&todate={end}"
+               "&alertlevel=red;orange")
+        response = requests.get(url, timeout=(4, 25))
+        response.raise_for_status()
+        data = response.json()
+        rows = data.get("features") if isinstance(data, dict) else None
+        if not isinstance(rows, list):
+            raise ValueError("Invalid GDACS collection")
+        if len(rows) >= 100:
+            if start >= end or depth >= 2:
+                raise ValueError("Truncated GDACS search")
+            mid = start + (end - start) // 2
+            return window(start, mid, depth + 1) + window(mid + timedelta(days=1), end, depth + 1)
+        result = []
+        for feature in rows:
+            row = feature.get("properties") if isinstance(feature, dict) else None
+            if not isinstance(row, dict) or row.get("eventtype") != "FL" or not row.get("eventid"):
+                raise ValueError("Invalid GDACS flood")
+            result.append(feature)
+        return result
+
+    return window(today - timedelta(days=180), today)

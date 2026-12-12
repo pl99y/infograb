@@ -839,16 +839,13 @@ def _extract_gdacs_point(node: Any) -> tuple[float | None, float | None]:
 
 
 
-def _parse_gdacs_flood(raw: dict, fetched_at: str, *, active_within_days: int = 14) -> list[dict]:
+def _parse_gdacs_flood(raw: dict, fetched_at: str) -> list[dict]:
     data = _safe_json(raw.get("gdacs_events_api", {}))
     if data is None:
         return []
 
     out: list[dict] = []
     seen_keys: set[str] = set()
-    now_utc = datetime.now(timezone.utc)
-    active_cutoff = now_utc - timedelta(days=active_within_days)
-
     for node in _iter_candidate_dicts(data):
         if not isinstance(node, dict):
             continue
@@ -874,13 +871,8 @@ def _parse_gdacs_flood(raw: dict, fetched_at: str, *, active_within_days: int = 
             _pick_first(flat, ["datemodified", "lastupdate", "updatedAt", "modified", "todate", "toDate"]),
             fallback=end_at,
         )
-        occurred_dt = _parse_iso_datetime(occurred_at)
-        end_dt = _parse_iso_datetime(end_at)
-        updated_dt = _parse_iso_datetime(updated_at)
         is_current = _to_bool(_pick_first(flat, ["iscurrent", "isCurrent"]))
-
-        active_like = any(dt is not None and dt >= active_cutoff for dt in (updated_dt, end_dt))
-        if is_current is False or (is_current is None and not active_like):
+        if is_current is not True:
             continue
 
         url_map = _extract_gdacs_url_map(_pick_first(flat, ["url", "reporturl", "reportURL", "detailurl", "detailURL", "link"]))
@@ -927,7 +919,6 @@ def _parse_gdacs_flood(raw: dict, fetched_at: str, *, active_within_days: int = 
             "geometry_url": geometry_url,
             "details_url": details_url,
             "source_page": GDACS_ALERTS_URL,
-            "active_within_days": active_within_days,
             "is_current": is_current,
             "glide": _norm_text(flat.get("glide")).upper(),
             "raw": node,

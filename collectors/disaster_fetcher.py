@@ -4,8 +4,7 @@ import json
 from datetime import datetime, timezone
 
 import requests
-from concurrent.futures import ThreadPoolExecutor
-from collectors.flood_feeds import read_feed, reliefweb, xml_feed
+from collectors.flood_feeds import xml_feed
 
 REQUEST_HEADERS = {
     "User-Agent": (
@@ -22,12 +21,6 @@ USGS_MAP_URL = "https://earthquake.usgs.gov/earthquakes/map"
 USGS_SUMMARY_URL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson"
 
 MIROVA_NRT_URL = "https://www.mirovaweb.it/NRT/"
-
-GDACS_ALERTS_URL = "https://www.gdacs.org/Alerts/"
-GDACS_EVENTS_API_URL = (
-    "https://www.gdacs.org/gdacsapi/api/events/geteventlist/ARCHIVE"
-    "?eventlist=EQ;TC;FL;VO;WF"
-)
 
 TSUNAMI_HOME_URL = "https://www.tsunami.gov/"
 TSUNAMI_NTWC_ATOM_URL = "https://www.tsunami.gov/events/xml/PAAQAtom.xml"
@@ -153,38 +146,6 @@ def _fetch_mirova_payload() -> dict:
 
 
 
-def _gdacs_events():
-    primary = _safe_fetch_json(GDACS_EVENTS_API_URL)
-    if primary["ok"]:
-        return primary
-    # Only flood events are consumed from GDACS. Bound the extra wait.
-    fallback = _safe_fetch_json(GDACS_EVENTS_API_URL.split("?")[0] + "?eventlist=FL", timeout=10)
-    data = fallback.get("data")
-    if fallback["ok"] and isinstance(data, dict) and isinstance(data.get("features"), list):
-        print("[warn] GDACS archive unavailable; recovered via flood feed")
-        return fallback
-    primary["error"] += " (flood fallback unavailable)"
-    return primary
-
-
-def _fetch_gdacs_payload() -> dict:
-    # We keep the public alerts page only as a source-page reference and for
-    # troubleshooting. The actual structured data comes from the events API.
-    return {
-        "gdacs_alerts_page": {
-            "ok": True,
-            "url": GDACS_ALERTS_URL,
-            "final_url": GDACS_ALERTS_URL,
-            "status_code": None,
-            "content_type": "",
-            "text": "",
-            "error": "",
-        },
-        "gdacs_events_api": _gdacs_events(),
-    }
-
-
-
 def _fetch_typhoon_payload() -> dict:
     nhc_twos = [_safe_fetch_text(url, timeout=30) for url in NHC_TWOS]
     return {
@@ -212,11 +173,7 @@ def fetch_natural_hazard_payloads() -> dict:
     payload.update(_fetch_wmo_payloads())
     payload.update(_fetch_usgs_payload())
     payload.update(_fetch_mirova_payload())
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        rw = pool.submit(read_feed, reliefweb)
-        xml = pool.submit(xml_feed)
-        payload.update(_fetch_gdacs_payload())
-        payload.update(reliefweb=rw.result(), gdacs_xml=xml.result())
+    payload["gdacs_xml"] = xml_feed()
     payload.update(_fetch_tsunami_payload())
     payload.update(_fetch_typhoon_payload())
     return payload
@@ -241,10 +198,7 @@ def fetch_disaster_payloads() -> dict:
         "usgs_map": payload.get("usgs_map", {}),
         "usgs_earthquakes": payload.get("usgs_earthquakes", {}),
         "mirova_nrt": payload.get("mirova_nrt", {}),
-        "reliefweb": payload["reliefweb"],
         "gdacs_xml": payload["gdacs_xml"],
-        "gdacs_alerts_page": payload.get("gdacs_alerts_page", {}),
-        "gdacs_events_api": payload.get("gdacs_events_api", {}),
         "tsunami_home": payload.get("tsunami_home", {}),
         "tsunami_ntwc_atom": payload.get("tsunami_ntwc_atom", {}),
         "tsunami_ptwc_atom": payload.get("tsunami_ptwc_atom", {}),

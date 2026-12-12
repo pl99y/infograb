@@ -13,7 +13,7 @@ from parsers.disaster_parser import (
     parse_natural_hazard_payloads,
     parse_weather_alerts_payloads,
 )
-from services.disaster.floods import retain
+from services.disaster.floods import reconcile, retain
 from services.disaster.ongoing import rebuild_disaster_ongoing_from_events
 from storage import (
     get_connection,
@@ -52,8 +52,11 @@ def _replace_weather_alerts(con, records: list[dict], fetched_at: str | None) ->
     return saved
 
 
-def _replace_disaster_events(con, records: list[dict], fetched_at: str | None) -> int:
-    con.execute("DELETE FROM disaster_events")
+def _replace_disaster_events(con, records: list[dict], fetched_at: str | None, *, floods_only=False) -> int:
+    if floods_only:
+        con.execute("DELETE FROM disaster_events WHERE event_type='flood'")
+    else:
+        con.execute("DELETE FROM disaster_events")
     saved = 0
     for rec in records:
         upsert_disaster_event(
@@ -124,6 +127,7 @@ def refresh_natural_hazards_once(*, db_path: str = "app.db") -> dict:
     raw = None
     try:
         raw = fetch_natural_hazard_payloads()
+        reconcile(raw, db_path)
         parsed = parse_natural_hazard_payloads(raw)
     except Exception as exc:
         logger.exception("Natural hazards refresh failed before DB write")
@@ -147,13 +151,13 @@ def refresh_natural_hazards_once(*, db_path: str = "app.db") -> dict:
             weather_saved = _replace_weather_alerts(con, weather_records, fetched_at)
             weather_status = "success" if not weather_errors else "partial"
 
-        if disaster_records:
-            retain(con, disaster_records, raw.get("flood_coverage"), fetched_at)
-            disaster_saved = _replace_disaster_events(con, disaster_records, fetched_at)
+        empty = not disaster_records
+        retain(con, disaster_records, raw.get("flood_coverage"), fetched_at)
+        disaster_saved = _replace_disaster_events(con, disaster_records, fetched_at, floods_only=empty)
+        if not empty:
             disaster_status = "success" if not disaster_errors else "partial"
         else:
-            disaster_saved = 0
-            disaster_errors = list(disaster_errors) + ["no disaster records parsed; existing disaster_events preserved"]
+            disaster_errors = list(disaster_errors) + ["no fresh disaster records; preserved non-flood records"]
             disaster_status = "partial"
 
         record_fetch_run(
@@ -246,6 +250,7 @@ def fetch_disaster_once(*, db_path: str = "app.db") -> dict:
     raw = None
     try:
         raw = fetch_disaster_payloads()
+        reconcile(raw, db_path)
         parsed = parse_disaster_payloads(raw)
     except Exception as exc:
         logger.exception("Disaster fetch failed before DB write")
@@ -258,13 +263,13 @@ def fetch_disaster_once(*, db_path: str = "app.db") -> dict:
 
     con = get_connection(db_path)
     try:
-        if records:
-            retain(con, records, raw.get("flood_coverage"), fetched_at)
-            saved = _replace_disaster_events(con, records, fetched_at)
+        empty = not records
+        retain(con, records, raw.get("flood_coverage"), fetched_at)
+        saved = _replace_disaster_events(con, records, fetched_at, floods_only=empty)
+        if not empty:
             status = "success" if not errors else "partial"
         else:
-            saved = 0
-            errors = list(errors) + ["no disaster records parsed; existing disaster_events preserved"]
+            errors = list(errors) + ["no fresh disaster records; preserved non-flood records"]
             status = "partial"
 
         record_fetch_run(

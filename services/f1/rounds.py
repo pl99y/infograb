@@ -331,21 +331,35 @@ def extract_page_metadata(html: str) -> dict[str, Any]:
     }
 
 
-def resolve_round_strategy(*, year: int | None = None, today: date | None = None) -> dict[str, Any]:
-    if year is None:
-        year = datetime.now(timezone.utc).year
-    if today is None:
-        today = datetime.now(timezone.utc).date()
-
-    schedule_url = FORMULA1_SCHEDULE_URL_TEMPLATE.format(year=year)
-    schedule_html = _fetch_text(schedule_url)
-    flashscore_home_html = _fetch_text(FLASHSCORE_HOME_URL)
-
-    home_links = extract_flashscore_home_links(flashscore_home_html)
-    rounds = parse_formula1_schedule_rounds(schedule_html, year, home_links=home_links)
-
+def _season(year, home_links):
+    html = _fetch_text(FORMULA1_SCHEDULE_URL_TEMPLATE.format(year=year))
+    title = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+    if title and re.search(r"20[0-9]{2}", title[1]) and str(year) not in title[1]:
+        raise ValueError("F1 calendar season mismatch")
+    rounds = parse_formula1_schedule_rounds(html, year, home_links=home_links)
     if not rounds or any(not r.start_date or not r.end_date for r in rounds):
         raise ValueError("F1 calendar could not be parsed completely")
+    return rounds
+
+
+def _adjacent_round(year, index, home_links):
+    try:
+        return _season(year, home_links)[index]
+    except (requests.RequestException, ValueError):
+        # A calendar may not yet be published. Keep the valid current season.
+        return None
+
+
+def resolve_round_strategy(*, year: int | None = None, today: date | None = None) -> dict[str, Any]:
+    today = today or datetime.now(timezone.utc).date()
+    if year is None:
+        year = today.year
+    schedule_url = FORMULA1_SCHEDULE_URL_TEMPLATE.format(year=year)
+    try:
+        home_links = extract_flashscore_home_links(_fetch_text(FLASHSCORE_HOME_URL))
+    except requests.RequestException:
+        home_links = []
+    rounds = _season(year, home_links)
 
     current_round = None
     previous_round = None
@@ -361,6 +375,12 @@ def resolve_round_strategy(*, year: int | None = None, today: date | None = None
                 previous_round = rnd
             elif start_d > today and next_round is None:
                 next_round = rnd
+
+    if current_round is None and today.year == year:
+        if previous_round is None:
+            previous_round = _adjacent_round(year - 1, -1, home_links)
+        if next_round is None:
+            next_round = _adjacent_round(year + 1, 0, home_links)
 
     mode = "between_rounds"
     primary_target = next_round

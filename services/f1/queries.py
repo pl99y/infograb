@@ -33,9 +33,8 @@ def _round_date_text(round_info: dict[str, Any] | None) -> str:
 
 
 def _pick_next_round(strategy: dict[str, Any]) -> dict[str, Any]:
-    # In between-rounds mode, primary_target is the next race in the current
-    # strategy output. Fall back to best_available for older strategy payloads.
-    for key in ("primary_target", "next_round", "best_available_flashscore_target"):
+    # A results link may point to the previous race.
+    for key in ("next_round", "primary_target"):
         value = strategy.get(key)
         if isinstance(value, dict) and value:
             return value

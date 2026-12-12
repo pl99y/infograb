@@ -20,6 +20,29 @@ class F1IdleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse(cards.replace("04 - 06 Dec", "unknown"), 2026)
 
+    def test_calendar_rollover(self):
+        from datetime import date
+        from services.f1.rounds import resolve_round_strategy
+        from services.f1.queries import _pick_next_round
+        def fetch(url):
+            if "formula1.com" not in url:
+                return ""
+            year = url.split("/")[-1]
+            return (f"<title>F1 Schedule {year}</title>"
+                    "<a><span>ROUND 1</span><span>12 - 14 Mar</span><span>Bahrain</span></a>"
+                    "<a><span>ROUND 2</span><span>04 - 06 Dec</span><span>Abu Dhabi</span></a>")
+        with patch("services.f1.rounds._fetch_text", side_effect=fetch):
+            for day in (date(2026, 12, 31), date(2027, 1, 1)):
+                result = resolve_round_strategy(today=day)
+                self.assertEqual(result["previous_round"]["end_date"], "2026-12-06")
+                self.assertEqual(result["next_round"]["start_date"], "2027-03-12")
+            self.assertEqual(resolve_round_strategy(today=date(2027, 3, 13))["mode"], "live")
+        with patch("services.f1.rounds._fetch_text", return_value=fetch("formula1.com/2026")):
+            result = resolve_round_strategy(today=date(2026, 12, 31))
+            self.assertIsNone(result["next_round"])
+            result["best_available_flashscore_target"] = result["previous_round"]
+            self.assertEqual(_pick_next_round(result), {})
+
     def test_flashscore_field_delimiters(self):
         from services.f1.xfeed import _record_to_dict
         self.assertEqual(_record_to_dict("AA\u00f7123\u00acBB\u00f7race"), {"AA": "123", "BB": "race"})

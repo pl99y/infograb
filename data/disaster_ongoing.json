@@ -1,0 +1,563 @@
+[
+  {
+    "id": 333742,
+    "group_key": "earthquake|us7000u5ua",
+    "event_type": "earthquake",
+    "severity_level": "moderate",
+    "severity_color": "moderate",
+    "title": "M 5.4 - 199 km NW of Tobelo, Indonesia",
+    "summary": "199 km NW of Tobelo, Indonesia",
+    "started_at": "2026-12-12T11:20:40.920000+00:00",
+    "updated_at": "2026-12-12T11:44:10.474000+00:00",
+    "location_text": "199 km NW of Tobelo, Indonesia",
+    "lat": 2.803,
+    "lon": 126.5693,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ua",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ua",
+    "country_code": null,
+    "payload": {
+      "mag": 5.4,
+      "depth_km": 51.345,
+      "place": "199 km NW of Tobelo, Indonesia",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u5ua.geojson",
+      "alert": "green",
+      "sig": 449,
+      "tsunami": 0,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      333841
+    ],
+    "occurred_at": "2026-12-12T11:20:40.920000+00:00",
+    "published_at": "2026-12-12T11:20:40.920000+00:00",
+    "fetched_at": "2026-12-12T11:20:40.920000+00:00",
+    "display_zh": {
+      "title": "地震",
+      "region": "印度尼西亚 · 托贝洛西北约199公里",
+      "summary": ""
+    }
+  },
+  {
+    "id": 333743,
+    "group_key": "earthquake|us7000u5u9",
+    "event_type": "earthquake",
+    "severity_level": "moderate",
+    "severity_color": "moderate",
+    "title": "M 5.2 - 129 km ENE of Mocímboa, Mozambique",
+    "summary": "129 km ENE of Mocímboa, Mozambique",
+    "started_at": "2026-12-12T11:17:20.823000+00:00",
+    "updated_at": "2026-12-12T11:34:08.040000+00:00",
+    "location_text": "129 km ENE of Mocímboa, Mozambique",
+    "lat": -10.8544,
+    "lon": 41.4425,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5u9",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5u9",
+    "country_code": null,
+    "payload": {
+      "mag": 5.2,
+      "depth_km": 10.0,
+      "place": "129 km ENE of Mocímboa, Mozambique",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u5u9.geojson",
+      "alert": null,
+      "sig": 416,
+      "tsunami": 0,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      333842
+    ],
+    "occurred_at": "2026-12-12T11:17:20.823000+00:00",
+    "published_at": "2026-12-12T11:17:20.823000+00:00",
+    "fetched_at": "2026-12-12T11:17:20.823000+00:00",
+    "display_zh": {
+      "title": "地震",
+      "region": "莫桑比克 · 莫辛博阿东北偏东约129公里",
+      "summary": ""
+    }
+  },
+  {
+    "id": 333744,
+    "group_key": "typhoon|TC|jtwc_abpw|jtwc_abpw|south_pacific_area|tc_07p|fca5bd5953f31b07",
+    "event_type": "typhoon",
+    "severity_level": "high",
+    "severity_color": "high",
+    "title": "Tropical Cyclone 07P",
+    "summary": "wind 35 kt (gust 45)",
+    "started_at": "2026-12-12T06:00:00+00:00",
+    "updated_at": "2026-12-12T06:00:00+00:00",
+    "location_text": "7.7S 171.1W",
+    "lat": -7.7,
+    "lon": -171.1,
+    "source_primary": "JTWC-ABPW",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://www.google.com/maps?q=-7.7,-171.1",
+    "official_link": "https://www.google.com/maps?q=-7.7,-171.1",
+    "country_code": null,
+    "payload": {
+      "item_type": "warning",
+      "source": "jtwc_abpw",
+      "source_key": "jtwc_abpw|south_pacific_area|tc_07p",
+      "content_hash": "fca5bd5953f31b07",
+      "platform_summary": "7.7S 171.1W | wind 35 kt (gust 45)",
+      "platform_location": "7.7S 171.1W",
+      "wind": "35 kt (gust 45)",
+      "risk_48h": null,
+      "risk_7d": null,
+      "next_update": null,
+      "raw_text": "(1) AT 11DEC26 1800Z, TROPICAL CYCLONE 07P (SEVEN) WAS LOCATED \nNEAR 7.7S 171.1W, APPROXIMATELY 397 NM NORTH OF PAGO PAGO, AND HAD \nTRACKED EAST-NORTHEASTWARD AT 03 KNOTS OVER THE PAST SIX HOURS. \nMAXIMUM SUSTAINED SURFACE WINDS WERE ESTIMATED AT 35 KNOTS GUSTING TO \n45 KNOTS. SEE REF A (WTPS31 PGTW 112100) FOR FURTHER DETAILS.",
+      "metadata": {
+        "basin_section": "SOUTH PACIFIC AREA (WEST COAST OF SOUTH AMERICA TO 135 EAST)",
+        "storm_class": "TROPICAL CYCLONE",
+        "storm_id": "07P",
+        "fix_date": "11DEC26",
+        "fix_time": "11DEC26 1800Z",
+        "lat": -7.7,
+        "lon": -171.1,
+        "movement_text": "EAST-NORTHEASTWARD",
+        "movement_kt": 3,
+        "wind_kt": 35,
+        "gust_kt": 45,
+        "warning_reference": "WTPS31 PGTW 112100",
+        "bulletin_issue_at": "2026-12-12T06:00:00+00:00"
+      }
+    },
+    "member_event_ids": [
+      333849
+    ],
+    "occurred_at": "2026-12-12T06:00:00+00:00",
+    "published_at": "2026-12-12T06:00:00+00:00",
+    "fetched_at": "2026-12-12T06:00:00+00:00",
+    "display_zh": {
+      "title": "热带气旋 07P",
+      "region": "7.7S 171.1W",
+      "summary": "风速 35 节（阵风 45 节）"
+    }
+  },
+  {
+    "id": 333745,
+    "group_key": "volcano|93f2d6b905eaba35609e2d448b803cc45507e702",
+    "event_type": "volcano",
+    "severity_level": "very_high",
+    "severity_color": "very_high",
+    "title": "Kilauea",
+    "summary": "VRP 2650.15 MW · MODIS · 14.32 km",
+    "started_at": "2026-12-12T02:25:00+00:00",
+    "updated_at": "2026-12-12T02:25:00+00:00",
+    "location_text": "Kilauea",
+    "lat": null,
+    "lon": null,
+    "source_primary": "MIROVA",
+    "source_secondary": "MODIS",
+    "status": "active",
+    "map_url": "https://www.mirovaweb.it/NRT/volcanoDetails_MOD.php?volcano_id=332010",
+    "official_link": "https://www.mirovaweb.it/NRT/volcanoDetails_MOD.php?volcano_id=332010",
+    "country_code": null,
+    "payload": {
+      "volcano_id": "332010",
+      "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_MOD.php?volcano_id=332010",
+      "vrp_mw": 2650.15,
+      "distance_km": 14.32,
+      "sensor": "MODIS",
+      "row_class": [
+        "very_high"
+      ],
+      "source_page": "https://www.mirovaweb.it/NRT/",
+      "sensors": [
+        "MODIS"
+      ],
+      "reports": [
+        {
+          "volcano_id": "332010",
+          "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_MOD.php?volcano_id=332010",
+          "vrp_mw": 2650.15,
+          "distance_km": 14.32,
+          "sensor": "MODIS",
+          "row_class": [
+            "very_high"
+          ],
+          "source_page": "https://www.mirovaweb.it/NRT/"
+        }
+      ],
+      "merged_count": 1
+    },
+    "member_event_ids": [
+      333846
+    ],
+    "occurred_at": "2026-12-12T02:25:00+00:00",
+    "published_at": "2026-12-12T02:25:00+00:00",
+    "fetched_at": "2026-12-12T02:25:00+00:00",
+    "display_zh": {
+      "title": "基拉韦厄火山活动",
+      "region": "基拉韦厄",
+      "summary": "VRP 2650.15 MW · MODIS · 14.32 km"
+    }
+  },
+  {
+    "id": 333746,
+    "group_key": "volcano|fe0b4ee5129dc8d9926449d7da2de8cf6851a92f",
+    "event_type": "volcano",
+    "severity_level": "very_high",
+    "severity_color": "very_high",
+    "title": "Nyamuragira",
+    "summary": "VRP 3189.69 MW · MODIS · 6.08 km",
+    "started_at": "2026-12-12T01:30:00+00:00",
+    "updated_at": "2026-12-12T01:30:00+00:00",
+    "location_text": "Nyamuragira",
+    "lat": null,
+    "lon": null,
+    "source_primary": "MIROVA",
+    "source_secondary": "MODIS",
+    "status": "active",
+    "map_url": "https://www.mirovaweb.it/NRT/volcanoDetails_MOD.php?volcano_id=223020",
+    "official_link": "https://www.mirovaweb.it/NRT/volcanoDetails_MOD.php?volcano_id=223020",
+    "country_code": null,
+    "payload": {
+      "volcano_id": "223020",
+      "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_MOD.php?volcano_id=223020",
+      "vrp_mw": 3189.69,
+      "distance_km": 6.08,
+      "sensor": "MODIS",
+      "row_class": [
+        "very_high"
+      ],
+      "source_page": "https://www.mirovaweb.it/NRT/",
+      "sensors": [
+        "MODIS"
+      ],
+      "reports": [
+        {
+          "volcano_id": "223020",
+          "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_MOD.php?volcano_id=223020",
+          "vrp_mw": 3189.69,
+          "distance_km": 6.08,
+          "sensor": "MODIS",
+          "row_class": [
+            "very_high"
+          ],
+          "source_page": "https://www.mirovaweb.it/NRT/"
+        }
+      ],
+      "merged_count": 1
+    },
+    "member_event_ids": [
+      333847
+    ],
+    "occurred_at": "2026-12-12T01:30:00+00:00",
+    "published_at": "2026-12-12T01:30:00+00:00",
+    "fetched_at": "2026-12-12T01:30:00+00:00",
+    "display_zh": {
+      "title": "尼亚穆拉吉拉火山活动",
+      "region": "尼亚穆拉吉拉",
+      "summary": "VRP 3189.69 MW · MODIS · 6.08 km"
+    }
+  },
+  {
+    "id": 333747,
+    "group_key": "earthquake|us7000u5s0",
+    "event_type": "earthquake",
+    "severity_level": "moderate",
+    "severity_color": "moderate",
+    "title": "M 5.0 - 178 km NW of Tobelo, Indonesia",
+    "summary": "178 km NW of Tobelo, Indonesia",
+    "started_at": "2026-12-12T01:20:31.651000+00:00",
+    "updated_at": "2026-12-12T01:38:23.040000+00:00",
+    "location_text": "178 km NW of Tobelo, Indonesia",
+    "lat": 2.7403,
+    "lon": 126.7571,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5s0",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5s0",
+    "country_code": null,
+    "payload": {
+      "mag": 5.0,
+      "depth_km": 35.0,
+      "place": "178 km NW of Tobelo, Indonesia",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u5s0.geojson",
+      "alert": null,
+      "sig": 385,
+      "tsunami": 0,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      333843
+    ],
+    "occurred_at": "2026-12-12T01:20:31.651000+00:00",
+    "published_at": "2026-12-12T01:20:31.651000+00:00",
+    "fetched_at": "2026-12-12T01:20:31.651000+00:00",
+    "display_zh": {
+      "title": "5.0级地震",
+      "region": "印度尼西亚托贝洛西北约178公里",
+      "summary": ""
+    }
+  },
+  {
+    "id": 333748,
+    "group_key": "volcano|2f968e927ab0caaf999dbf4092783eb9883bbfad",
+    "event_type": "volcano",
+    "severity_level": "high",
+    "severity_color": "high",
+    "title": "Nyamuragira",
+    "summary": "VRP 627.87 MW · VIIRS375 · 7.55 km",
+    "started_at": "2026-12-12T00:18:01+00:00",
+    "updated_at": "2026-12-12T00:18:01+00:00",
+    "location_text": "Nyamuragira",
+    "lat": null,
+    "lon": null,
+    "source_primary": "MIROVA",
+    "source_secondary": "VIIRS375",
+    "status": "active",
+    "map_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR375.php?volcano_id=223020",
+    "official_link": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR375.php?volcano_id=223020",
+    "country_code": null,
+    "payload": {
+      "volcano_id": "223020",
+      "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR375.php?volcano_id=223020",
+      "vrp_mw": 627.87,
+      "distance_km": 7.55,
+      "sensor": "VIIRS375",
+      "row_class": [
+        "high"
+      ],
+      "source_page": "https://www.mirovaweb.it/NRT/",
+      "sensors": [
+        "VIIRS375"
+      ],
+      "reports": [
+        {
+          "volcano_id": "223020",
+          "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR375.php?volcano_id=223020",
+          "vrp_mw": 627.87,
+          "distance_km": 7.55,
+          "sensor": "VIIRS375",
+          "row_class": [
+            "high"
+          ],
+          "source_page": "https://www.mirovaweb.it/NRT/"
+        }
+      ],
+      "merged_count": 1
+    },
+    "member_event_ids": [
+      333848
+    ],
+    "occurred_at": "2026-12-12T00:18:01+00:00",
+    "published_at": "2026-12-12T00:18:01+00:00",
+    "fetched_at": "2026-12-12T00:18:01+00:00",
+    "display_zh": {
+      "title": "尼拉贡戈火山",
+      "region": "尼拉贡戈火山",
+      "summary": ""
+    }
+  },
+  {
+    "id": 333750,
+    "group_key": "typhoon|TC|jtwc_abio|jtwc_abio|north_indian_ocean_area|tc_06b|d5d6cfa0de1c6521",
+    "event_type": "typhoon",
+    "severity_level": "high",
+    "severity_color": "high",
+    "title": "Tropical Cyclone 06B (Kaani)",
+    "summary": "wind 25 kt (gust 35)",
+    "started_at": "2026-12-11T18:00:00+00:00",
+    "updated_at": "2026-12-11T18:00:00+00:00",
+    "location_text": "2.3N 72.8E",
+    "lat": 2.3,
+    "lon": 72.8,
+    "source_primary": "JTWC-ABIO",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://www.google.com/maps?q=2.3,72.8",
+    "official_link": "https://www.google.com/maps?q=2.3,72.8",
+    "country_code": null,
+    "payload": {
+      "item_type": "warning",
+      "source": "jtwc_abio",
+      "source_key": "jtwc_abio|north_indian_ocean_area|tc_06b",
+      "content_hash": "d5d6cfa0de1c6521",
+      "platform_summary": "2.3N 72.8E | wind 25 kt (gust 35)",
+      "platform_location": "2.3N 72.8E",
+      "wind": "25 kt (gust 35)",
+      "risk_48h": null,
+      "risk_7d": null,
+      "next_update": null,
+      "raw_text": "(1) AT 11DEC26 0600Z, TROPICAL CYCLONE 06B (KAANI) WAS LOCATED \nNEAR 2.3N 72.8E, APPROXIMATELY 564 NM NORTH OF DIEGO GARCIA, AND HAD \nTRACKED WESTWARD AT 06 KNOTS OVER THE PAST SIX HOURS. MAXIMUM SUSTAINED \nSURFACE WINDS WERE ESTIMATED AT 25 KNOTS GUSTING TO 35 KNOTS. SEE REF A \n(WTIO31 PGTW 110900) FOR THE FINAL WARNING ON THIS SYSTEM.",
+      "metadata": {
+        "basin_section": "NORTH INDIAN OCEAN AREA (MALAY PENINSULA WEST TO COAST OF AFRICA)",
+        "storm_class": "TROPICAL CYCLONE",
+        "storm_id": "06B",
+        "storm_name": "KAANI",
+        "fix_date": "11DEC26",
+        "fix_time": "11DEC26 0600Z",
+        "lat": 2.3,
+        "lon": 72.8,
+        "movement_text": "WESTWARD",
+        "movement_kt": 6,
+        "wind_kt": 25,
+        "gust_kt": 35,
+        "warning_reference": "WTIO31 PGTW 110900",
+        "bulletin_issue_at": "2026-12-11T18:00:00+00:00"
+      }
+    },
+    "member_event_ids": [
+      333850
+    ],
+    "occurred_at": "2026-12-11T18:00:00+00:00",
+    "published_at": "2026-12-11T18:00:00+00:00",
+    "fetched_at": "2026-12-11T18:00:00+00:00",
+    "display_zh": {
+      "title": "热带气旋卡尼（06B）",
+      "region": "",
+      "summary": "风速 25 节，阵风 35 节"
+    }
+  },
+  {
+    "id": 333749,
+    "group_key": "typhoon|TC|jtwc_abio|jtwc_abio|south_indian_ocean_area|tc_05s|61345966b3cb58eb",
+    "event_type": "typhoon",
+    "severity_level": "high",
+    "severity_color": "high",
+    "title": "Tropical Cyclone 05S (Bertrand)",
+    "summary": "wind 125 kt (gust 150)",
+    "started_at": "2026-12-11T18:00:00+00:00",
+    "updated_at": "2026-12-11T18:00:00+00:00",
+    "location_text": "9.9S 75.1E",
+    "lat": -9.9,
+    "lon": 75.1,
+    "source_primary": "JTWC-ABIO",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://www.google.com/maps?q=-9.9,75.1",
+    "official_link": "https://www.google.com/maps?q=-9.9,75.1",
+    "country_code": null,
+    "payload": {
+      "item_type": "warning",
+      "source": "jtwc_abio",
+      "source_key": "jtwc_abio|south_indian_ocean_area|tc_05s",
+      "content_hash": "61345966b3cb58eb",
+      "platform_summary": "9.9S 75.1E | wind 125 kt (gust 150)",
+      "platform_location": "9.9S 75.1E",
+      "wind": "125 kt (gust 150)",
+      "risk_48h": null,
+      "risk_7d": null,
+      "next_update": null,
+      "raw_text": "(1) AT 11DEC26 1200Z, TROPICAL CYCLONE 05S (BERTRAND) WAS LOCATED \nNEAR 9.9S 75.1E, APPROXIMATELY 228 NM SOUTHEAST OF DIEGO GARCIA, AND HAD \nTRACKED WEST-SOUTHWESTWARD AT 09 KNOTS OVER THE PAST SIX HOURS. MAXIMUM \nSUSTAINED SURFACE WINDS WERE ESTIMATED AT 125 KNOTS GUSTING TO 150 \nKNOTS. SEE REF B (WTXS31 PGTW 111500) FOR FURTHER DETAILS.",
+      "metadata": {
+        "basin_section": "SOUTH INDIAN OCEAN AREA (135E WEST TO COAST OF AFRICA)",
+        "storm_class": "TROPICAL CYCLONE",
+        "storm_id": "05S",
+        "storm_name": "BERTRAND",
+        "fix_date": "11DEC26",
+        "fix_time": "11DEC26 1200Z",
+        "lat": -9.9,
+        "lon": 75.1,
+        "movement_text": "WEST-SOUTHWESTWARD",
+        "movement_kt": 9,
+        "wind_kt": 125,
+        "gust_kt": 150,
+        "warning_reference": "WTXS31 PGTW 111500",
+        "bulletin_issue_at": "2026-12-11T18:00:00+00:00"
+      }
+    },
+    "member_event_ids": [
+      333851
+    ],
+    "occurred_at": "2026-12-11T18:00:00+00:00",
+    "published_at": "2026-12-11T18:00:00+00:00",
+    "fetched_at": "2026-12-11T18:00:00+00:00",
+    "display_zh": {
+      "title": "台风伯特兰",
+      "region": "9.9S 75.1E",
+      "summary": "风速125节（阵风150）"
+    }
+  },
+  {
+    "id": 333751,
+    "group_key": "earthquake|us7000u5ly",
+    "event_type": "earthquake",
+    "severity_level": "moderate",
+    "severity_color": "moderate",
+    "title": "M 5.0 - 104 km E of Tomioka, Japan",
+    "summary": "104 km E of Tomioka, Japan",
+    "started_at": "2026-12-11T15:53:29.259000+00:00",
+    "updated_at": "2026-12-11T16:42:07.040000+00:00",
+    "location_text": "104 km E of Tomioka, Japan",
+    "lat": 37.2411,
+    "lon": 142.1856,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ly",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ly",
+    "country_code": null,
+    "payload": {
+      "mag": 5.0,
+      "depth_km": 29.626,
+      "place": "104 km E of Tomioka, Japan",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u5ly.geojson",
+      "alert": null,
+      "sig": 385,
+      "tsunami": 0,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      333844
+    ],
+    "occurred_at": "2026-12-11T15:53:29.259000+00:00",
+    "published_at": "2026-12-11T15:53:29.259000+00:00",
+    "fetched_at": "2026-12-11T15:53:29.259000+00:00",
+    "display_zh": {
+      "title": "5.0级地震",
+      "region": "日本 · 富冈以东约104公里",
+      "summary": ""
+    }
+  },
+  {
+    "id": 333752,
+    "group_key": "earthquake|us7000u5lg",
+    "event_type": "earthquake",
+    "severity_level": "moderate",
+    "severity_color": "moderate",
+    "title": "M 5.1 - 238 km W of Adak, Alaska",
+    "summary": "238 km W of Adak, Alaska",
+    "started_at": "2026-12-11T13:20:00.264000+00:00",
+    "updated_at": "2026-12-12T07:30:02.053000+00:00",
+    "location_text": "238 km W of Adak, Alaska",
+    "lat": 51.6345,
+    "lon": 179.9356,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5lg",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5lg",
+    "country_code": null,
+    "payload": {
+      "mag": 5.1,
+      "depth_km": 10.0,
+      "place": "238 km W of Adak, Alaska",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u5lg.geojson",
+      "alert": null,
+      "sig": 400,
+      "tsunami": 1,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      333845
+    ],
+    "occurred_at": "2026-12-11T13:20:00.264000+00:00",
+    "published_at": "2026-12-11T13:20:00.264000+00:00",
+    "fetched_at": "2026-12-11T13:20:00.264000+00:00",
+    "display_zh": {
+      "title": "M 5.1 地震",
+      "region": "阿拉斯加州埃达克以西约238公里",
+      "summary": ""
+    }
+  }
+]

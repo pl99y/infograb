@@ -70,7 +70,6 @@ function getNextRound(payload) {
   return (
     getStrategyRound(payload, "next_round") ||
     getStrategyRound(payload, "primary_target") ||
-    getStrategyRound(payload, "best_available_flashscore_target") ||
     (payload?.round && typeof payload.round === "object" ? payload.round : null)
   );
 }
@@ -82,8 +81,8 @@ function getPreviousRound(payload) {
 function formatRoundDate(round) {
   if (!round || typeof round !== "object") return "";
   const dateText = String(round.date_text || "").trim();
-  if (dateText) return dateText;
   const start = String(round.start_date || "").trim();
+  if (dateText) return /^\d{4}-/.test(start) ? dateText + " " + start.slice(0, 4) : dateText;
   const end = String(round.end_date || "").trim();
   if (start && end && start !== end) return `${start} → ${end}`;
   return start || end;
@@ -272,7 +271,7 @@ function buildPreviousResultMarkup(previousResult) {
 function buildBetweenRoundsMarkup(payload) {
   const nextRound = getNextRound(payload);
   const previousRound = getPreviousRound(payload);
-  const nextName = nextRound?.name ? cleanGrandPrixName(nextRound.name) : "the next Grand Prix";
+  const nextName = nextRound?.name ? cleanGrandPrixName(nextRound.name) : "待公布";
   const nextDates = formatRoundDate(nextRound);
   const previousName = previousRound?.name ? cleanGrandPrixName(previousRound.name) : "";
   const previousDates = formatRoundDate(previousRound);

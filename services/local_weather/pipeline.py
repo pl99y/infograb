@@ -194,7 +194,12 @@ def refresh_local_weather_once(*, db_path, now=None, review_only=False):
             entry.pop("pending_count", None)
             entry.pop("pending_since", None)
         save_dashboard_snapshot(CACHE, state, db_path=db_path)
-        print(f"[warn] Local weather data unavailable ({failure_reason(error)})")
+        reason = {
+            "Incomplete six-hour weather window": "incomplete_window",
+            "Too few fresh complete weather models": "insufficient_fresh_models",
+            "Invalid weather point": "invalid_point",
+        }.get(str(error), failure_reason(error))
+        print(f"[warn] Local weather data unavailable ({reason})")
         return {"status": "partial" if _active(state, now) else "failed"}
     state["fetch_failed"] = False
     if current.get("text"):

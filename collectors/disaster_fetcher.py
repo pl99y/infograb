@@ -151,6 +151,20 @@ def _fetch_mirova_payload() -> dict:
 
 
 
+def _gdacs_events():
+    primary = _safe_fetch_json(GDACS_EVENTS_API_URL)
+    if primary["ok"]:
+        return primary
+    # Only flood events are consumed from GDACS. Bound the extra wait.
+    fallback = _safe_fetch_json(GDACS_EVENTS_API_URL.split("?")[0] + "?eventlist=FL", timeout=10)
+    data = fallback.get("data")
+    if fallback["ok"] and isinstance(data, dict) and isinstance(data.get("features"), list):
+        print("[warn] GDACS archive unavailable; recovered via flood feed")
+        return fallback
+    primary["error"] += " (flood fallback unavailable)"
+    return primary
+
+
 def _fetch_gdacs_payload() -> dict:
     # We keep the public alerts page only as a source-page reference and for
     # troubleshooting. The actual structured data comes from the events API.
@@ -164,7 +178,7 @@ def _fetch_gdacs_payload() -> dict:
             "text": "",
             "error": "",
         },
-        "gdacs_events_api": _safe_fetch_json(GDACS_EVENTS_API_URL),
+        "gdacs_events_api": _gdacs_events(),
     }
 
 

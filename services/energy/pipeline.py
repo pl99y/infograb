@@ -225,7 +225,16 @@ def fetch_energy_once(db_path: str = "app.db", keys: list[str] | None = None) ->
             except Exception as primary_exc:
                 if source_def["quote_key"] == "murban":
                     results["errors"].append("Murban physical assessment unavailable")
-                    _record_failure(db_path=db_path, source_name=source_def["name"], started_at=fetched_at, error_message="physical_assessment_unavailable")
+                    reason = {
+                        "Murban physical assessment mapping unavailable or ambiguous": "mapping",
+                        "Murban physical assessment has no dated price": "missing_dated_price",
+                    }.get(str(primary_exc), type(primary_exc).__name__)
+                    if not shared_oilprice_last_json:
+                        reason = "missing_quotes"
+                    elif not shared_oilprice_metadata_json:
+                        reason = "missing_metadata"
+                    _record_failure(db_path=db_path, source_name=source_def["name"], started_at=fetched_at,
+                                    error_message="physical_assessment_unavailable:" + reason)
                     continue
                 logger.warning("OilPrice last.json parse failed for %s; falling back to HTML: %s", source_def["name"], primary_exc)
                 html, html_fetched_at, html_error = _fetch_oilprice_html_fallback(cache=oilprice_html_cache)

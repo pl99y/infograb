@@ -4,6 +4,8 @@ import json
 from datetime import datetime, timezone
 
 import requests
+from concurrent.futures import ThreadPoolExecutor
+from collectors.flood_feeds import read_feed, reliefweb, xml_feed
 
 REQUEST_HEADERS = {
     "User-Agent": (
@@ -210,7 +212,11 @@ def fetch_natural_hazard_payloads() -> dict:
     payload.update(_fetch_wmo_payloads())
     payload.update(_fetch_usgs_payload())
     payload.update(_fetch_mirova_payload())
-    payload.update(_fetch_gdacs_payload())
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        rw = pool.submit(read_feed, reliefweb)
+        xml = pool.submit(xml_feed)
+        payload.update(_fetch_gdacs_payload())
+        payload.update(reliefweb=rw.result(), gdacs_xml=xml.result())
     payload.update(_fetch_tsunami_payload())
     payload.update(_fetch_typhoon_payload())
     return payload
@@ -235,6 +241,8 @@ def fetch_disaster_payloads() -> dict:
         "usgs_map": payload.get("usgs_map", {}),
         "usgs_earthquakes": payload.get("usgs_earthquakes", {}),
         "mirova_nrt": payload.get("mirova_nrt", {}),
+        "reliefweb": payload["reliefweb"],
+        "gdacs_xml": payload["gdacs_xml"],
         "gdacs_alerts_page": payload.get("gdacs_alerts_page", {}),
         "gdacs_events_api": payload.get("gdacs_events_api", {}),
         "tsunami_home": payload.get("tsunami_home", {}),

@@ -289,7 +289,9 @@ def parse_natural_hazard_payloads(raw: dict) -> dict:
     disaster_events: list[dict] = []
     disaster_events.extend(_parse_usgs_quakes(raw, fetched_at, min_mag=5.0))
     disaster_events.extend(_parse_mirova_volcano(raw, fetched_at, allowed_levels={"extreme", "very_high", "high"}))
-    disaster_events.extend(_parse_gdacs_flood(raw, fetched_at, active_within_days=14))
+    from services.disaster.floods import parse_floods
+    floods, flood_errors = parse_floods(raw, fetched_at, _parse_gdacs_flood)
+    disaster_events.extend(floods)
     disaster_events.extend(_parse_tsunami_homepage(raw.get("tsunami_home", {}), fetched_at))
 
     typhoon_events, typhoon_errors = _parse_typhoon_adapter(raw, fetched_at)
@@ -307,12 +309,11 @@ def parse_natural_hazard_payloads(raw: dict) -> dict:
             [
                 "usgs_earthquakes",
                 "mirova_nrt",
-                "gdacs_events_api",
                 "tsunami_home",
                 "jtwc_abio",
                 "jtwc_abpw",
             ],
-        ) + list(typhoon_errors),
+        ) + list(typhoon_errors) + flood_errors,
     }
 
 
@@ -879,7 +880,7 @@ def _parse_gdacs_flood(raw: dict, fetched_at: str, *, active_within_days: int = 
         is_current = _to_bool(_pick_first(flat, ["iscurrent", "isCurrent"]))
 
         active_like = any(dt is not None and dt >= active_cutoff for dt in (updated_dt, end_dt))
-        if not active_like:
+        if is_current is False or (is_current is None and not active_like):
             continue
 
         url_map = _extract_gdacs_url_map(_pick_first(flat, ["url", "reporturl", "reportURL", "detailurl", "detailURL", "link"]))
@@ -913,7 +914,7 @@ def _parse_gdacs_flood(raw: dict, fetched_at: str, *, active_within_days: int = 
             lat = _to_float(_pick_first(flat, ["lat", "latitude", "centerlat", "y"]))
             lon = _to_float(_pick_first(flat, ["lon", "lng", "longitude", "centerlon", "x"]))
 
-        dedupe_key = _sha1(f"FL|GDACS|{event_id}|{episode_id}|{title}")
+        dedupe_key = _sha1(f"FL|GDACS|{event_id or title}")
         if dedupe_key in seen_keys:
             continue
         seen_keys.add(dedupe_key)
@@ -927,6 +928,8 @@ def _parse_gdacs_flood(raw: dict, fetched_at: str, *, active_within_days: int = 
             "details_url": details_url,
             "source_page": GDACS_ALERTS_URL,
             "active_within_days": active_within_days,
+            "is_current": is_current,
+            "glide": _norm_text(flat.get("glide")).upper(),
             "raw": node,
         }
 

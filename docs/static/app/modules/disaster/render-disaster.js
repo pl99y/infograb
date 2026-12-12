@@ -188,8 +188,11 @@ function buildInlineFacts(item) {
     pushFact("距离", formatMetric(payload.distance_km, " km"));
   } else if (type === "flood") {
     pushFact("地区", firstNonEmpty(item.display_zh?.region, item.location_text, payload?.raw?.country, item.summary));
-    pushFact("等级", titleCase(item.severity_level || payload.alertlevel));
-    pushFact("状态", titleCase(item.status));
+    const humanitarian = item.source_primary === "ReliefWeb";
+    if (!humanitarian) pushFact("等级", titleCase(item.severity_level || payload.alertlevel));
+    pushFact("状态", payload.stale ? "待复核" : humanitarian ? "救灾跟踪中" : "洪水预警");
+    if (payload.checked_at) pushFact("上次核验", formatAbsoluteLocalDateTime(payload.checked_at));
+    if (payload.reliefweb) pushFact("ReliefWeb", payload.reliefweb.status === "stale" ? "待复核" : "救灾跟踪中");
   } else if (type === "typhoon") {
     pushFact("类型", firstNonEmpty(payload.item_type, item.source_secondary));
     pushFact("位置", firstNonEmpty(item.display_zh?.region, item.location_text, payload.platform_location));
@@ -253,7 +256,7 @@ export function renderDisasterPane(items = []) {
     const title = firstNonEmpty(item?.display_zh?.title, item?.title, `${typeLabel(eventType)}事件`);
     const subtitle = buildSubtitle(item);
     const source = firstNonEmpty(item?.source_primary, item?.source, item?.payload?.source);
-    const latestTime = displayTime(item);
+    const latestTime = eventType === "flood" ? item.occurred_at : displayTime(item);
     const sevClass = severityClass(level);
     const cardUrl = officialUrl(item);
     const cardUrlAttr = cardUrl ? ` data-card-url="${escapeHtml(cardUrl)}" tabindex="0" role="link"` : "";

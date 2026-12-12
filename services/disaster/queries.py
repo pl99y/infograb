@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timedelta, timezone
 
+from services.disaster.floods import merge_cases
 from storage import get_connection, initialize_database
 
 
@@ -121,6 +122,16 @@ def _keep_disaster_item(item: dict) -> bool:
         )
 
     if event_type == "flood":
+        payload = item.get("payload") or {}
+        checked = _parse_dt(payload.get("checked_at"))
+        if status == "ended" or payload.get("is_current") is False:
+            return False
+        if checked:
+            if checked < now_utc - timedelta(hours=72):
+                return False
+            if item.get("source_primary") == "ReliefWeb":
+                return status in {"monitoring", "stale"}
+            return item.get("severity_level") in {"red", "orange"}
         level = str(item.get("severity_level") or "").strip().lower()
         if level not in {"red", "orange"}:
             return False
@@ -193,7 +204,7 @@ def _row_to_ongoing(row, member_event_ids: list[int]) -> dict:
     # compatibility aliases for existing front-end expectations
     item["occurred_at"] = row["started_at"]
     item["published_at"] = row["started_at"]
-    item["fetched_at"] = row["started_at"]
+    item["fetched_at"] = payload.get("checked_at") or row["started_at"]
     return item
 
 
@@ -203,6 +214,7 @@ def _sort_disaster_items(items: list[dict]) -> list[dict]:
             _parse_dt(item.get("occurred_at"))
             or _parse_dt(item.get("started_at"))
             or _parse_dt(item.get("published_at"))
+            or (datetime(1970, 1, 1, tzinfo=timezone.utc) if item.get("source_primary") == "ReliefWeb" else None)
             or _parse_dt(item.get("updated_at"))
             or _parse_dt(item.get("fetched_at"))
             or datetime(1970, 1, 1, tzinfo=timezone.utc),
@@ -246,7 +258,7 @@ def _load_ongoing_groups(con, limit: int) -> list[dict]:
 
     items = [_row_to_ongoing(row, members_by_group.get(int(row["id"]), [])) for row in rows]
     items = [item for item in items if _keep_disaster_item(item)]
-    return _sort_disaster_items(items)[:limit]
+    return _sort_disaster_items(merge_cases(items))[:limit]
 
 
 def _load_disaster_events(con, limit: int) -> list[dict]:
@@ -261,7 +273,7 @@ def _load_disaster_events(con, limit: int) -> list[dict]:
     ).fetchall()
     items = [_row_to_disaster(row) for row in rows]
     items = [item for item in items if _keep_disaster_item(item)]
-    return _sort_disaster_items(items)[:limit]
+    return _sort_disaster_items(merge_cases(items))[:limit]
 
 
 def get_disaster_ongoing_groups(limit: int = 100, db_path: str = "app.db") -> list[dict]:

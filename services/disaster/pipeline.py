@@ -13,6 +13,7 @@ from parsers.disaster_parser import (
     parse_natural_hazard_payloads,
     parse_weather_alerts_payloads,
 )
+from services.disaster.floods import retain
 from services.disaster.ongoing import rebuild_disaster_ongoing_from_events
 from storage import (
     get_connection,
@@ -147,6 +148,7 @@ def refresh_natural_hazards_once(*, db_path: str = "app.db") -> dict:
             weather_status = "success" if not weather_errors else "partial"
 
         if disaster_records:
+            retain(con, disaster_records, raw.get("flood_coverage"), fetched_at)
             disaster_saved = _replace_disaster_events(con, disaster_records, fetched_at)
             disaster_status = "success" if not disaster_errors else "partial"
         else:
@@ -257,6 +259,7 @@ def fetch_disaster_once(*, db_path: str = "app.db") -> dict:
     con = get_connection(db_path)
     try:
         if records:
+            retain(con, records, raw.get("flood_coverage"), fetched_at)
             saved = _replace_disaster_events(con, records, fetched_at)
             status = "success" if not errors else "partial"
         else:

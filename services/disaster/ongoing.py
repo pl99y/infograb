@@ -30,7 +30,7 @@ def _loads(value: str | None) -> dict[str, Any]:
 
 def _normalize_status(value: str | None) -> str:
     text = (value or "").strip().lower()
-    if text in {"active", "watch", "monitoring", "stabilizing", "ended", "current", "high"}:
+    if text in {"active", "stale", "watch", "monitoring", "stabilizing", "ended", "current", "high"}:
         return text
     return "active"
 
@@ -176,7 +176,7 @@ def rebuild_disaster_ongoing_from_events(*, db_path: str = "app.db") -> dict[str
                     "severity_color": item["severity_color"],
                     "status": item["status"],
                     "started_at": item["occurred_at"],
-                    "updated_at": item["updated_at"] or item["fetched_at"],
+                    "updated_at": item["payload"].get("checked_at") or item["updated_at"] or item["fetched_at"],
                     "location_text": item["location_text"],
                     "lat": item["lat"],
                     "lon": item["lon"],

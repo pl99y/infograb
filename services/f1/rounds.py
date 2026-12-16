@@ -25,7 +25,7 @@ FORMULA1_SCHEDULE_URL_TEMPLATE = "https://www.formula1.com/en/racing/{year}"
 
 MONTHS = {
     "JAN": 1, "FEB": 2, "MAR": 3, "APR": 4, "MAY": 5, "JUN": 6,
-    "JUL": 7, "AUG": 8, "SEP": 9, "OCT": 10, "NOV": 11, "DEC": 12,
+    "JUL": 7, "AUG": 8, "SEP": 9, "SEPT": 9, "OCT": 10, "NOV": 11, "DEC": 12,
 }
 
 NAME_TO_SLUG = {
@@ -150,7 +150,7 @@ def _slugify_name(name: str) -> str:
 def _parse_date_text(date_text: str, year: int) -> tuple[str | None, str | None]:
     text = re.sub(r"\s+", " ", date_text.strip()).upper()
 
-    m = re.fullmatch(r"(\d{2})\s*-\s*(\d{2})\s+([A-Z]{3})", text)
+    m = re.fullmatch(r"(\d{2})\s*-\s*(\d{2})\s+([A-Z]{3,4})", text)
     if m:
         d1 = int(m.group(1))
         d2 = int(m.group(2))
@@ -158,7 +158,7 @@ def _parse_date_text(date_text: str, year: int) -> tuple[str | None, str | None]
         if month:
             return date(year, month, d1).isoformat(), date(year, month, d2).isoformat()
 
-    m = re.fullmatch(r"(\d{2})\s+([A-Z]{3})\s*-\s*(\d{2})\s+([A-Z]{3})", text)
+    m = re.fullmatch(r"(\d{2})\s+([A-Z]{3,4})\s*-\s*(\d{2})\s+([A-Z]{3,4})", text)
     if m:
         d1 = int(m.group(1))
         m1 = MONTHS.get(m.group(2))

@@ -3,6 +3,7 @@ import json
 import os
 import re
 from datetime import datetime, timezone
+from time import sleep
 
 import requests
 
@@ -38,14 +39,22 @@ def validate_line(text, summary):
 
 
 def generate_line(summary, api_key, *, include_alternatives=False):
-    response = requests.post(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
-        headers={"x-goog-api-key": api_key},
-        json={"systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
-              "contents": [{"parts": [{"text": json.dumps(summary, ensure_ascii=False)}]}],
-              "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 4096,
-                                   "thinkingConfig": {"thinkingLevel": "MEDIUM"}}}, timeout=(5, 75))
-    response.raise_for_status()
+    for attempt in range(2):
+        response = requests.post(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+            headers={"x-goog-api-key": api_key},
+            json={"systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
+                  "contents": [{"parts": [{"text": json.dumps(summary, ensure_ascii=False)}]}],
+                  "generationConfig": {"responseMimeType": "application/json", "maxOutputTokens": 4096,
+                                       "thinkingConfig": {"thinkingLevel": "MEDIUM"}}}, timeout=(5, 75))
+        try:
+            response.raise_for_status()
+        except requests.HTTPError as exc:
+            if attempt or exc.response is None or exc.response.status_code != 503:
+                raise
+            sleep(2)
+        else:
+            break
     payload = response.json()
     if payload.get("modelVersion", MODEL) != MODEL:
         raise ValueError("Weather model version mismatch")
@@ -224,7 +233,7 @@ def refresh_local_weather_once(*, db_path, now=None, review_only=False):
                      valid_from=_iso(target * PERIOD_SECONDS),
                      valid_until=_iso(min((target + 1) * PERIOD_SECONDS, _stamp(target_summary["valid_until"]))))
         entry.update(alternatives=[], used_alternatives=[])
-        # Persist the attempt before the single model call, including if interrupted.
+        # Persist the attempt before requesting a model response, including if interrupted.
         save_dashboard_snapshot(CACHE, state, db_path=db_path)
         try:
             key = os.environ.get("GEMINI_API_KEY", "").strip()

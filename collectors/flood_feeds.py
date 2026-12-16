@@ -64,10 +64,19 @@ def xml_feed():
 
 def search_hazards(today):
     """Split saturated date windows so a capped response never implies closure."""
+    retry_available = True
+
     def window(start, end, depth=0):
+        nonlocal retry_available
         url = (f"{SEARCH}?eventlist=FL;WF;DR&fromdate={start}&todate={end}"
                "&alertlevel=red;orange")
-        response = requests.get(url, timeout=(4, 25))
+        try:
+            response = requests.get(url, timeout=(4, 25))
+        except requests.exceptions.ReadTimeout:
+            if not retry_available:
+                raise
+            retry_available = False
+            response = requests.get(url, timeout=(4, 25))
         response.raise_for_status()
         data = response.json()
         rows = data.get("features") if isinstance(data, dict) else None

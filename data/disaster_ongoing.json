@@ -1,0 +1,718 @@
+[
+  {
+    "id": 341798,
+    "group_key": "earthquake|us7000u7bn",
+    "event_type": "earthquake",
+    "severity_level": "moderate",
+    "severity_color": "moderate",
+    "title": "M 5.8 - 34 km ESE of Erciş, Turkey",
+    "summary": "34 km ESE of Erciş, Turkey",
+    "started_at": "2026-12-19T21:36:22.332000+00:00",
+    "updated_at": "2026-12-19T22:00:41.839000+00:00",
+    "location_text": "34 km ESE of Erciş, Turkey",
+    "lat": 38.91,
+    "lon": 43.7259,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7bn",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u7bn",
+    "country_code": null,
+    "payload": {
+      "mag": 5.8,
+      "depth_km": 10.0,
+      "place": "34 km ESE of Erciş, Turkey",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u7bn.geojson",
+      "alert": null,
+      "sig": 518,
+      "tsunami": 0,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      340445
+    ],
+    "occurred_at": "2026-12-19T21:36:22.332000+00:00",
+    "published_at": "2026-12-19T21:36:22.332000+00:00",
+    "fetched_at": "2026-12-19T21:36:22.332000+00:00",
+    "display_zh": {
+      "title": "5.8级地震",
+      "region": "土耳其 · 埃尔吉什东南偏东约34公里",
+      "summary": ""
+    }
+  },
+  {
+    "id": 341800,
+    "group_key": "typhoon|TC|jtwc_abpw|jtwc_abpw|south_pacific_area|invest_07p|2e2c888a8de5d2e5",
+    "event_type": "typhoon",
+    "severity_level": "elevated",
+    "severity_color": "elevated",
+    "title": "INVEST 07P",
+    "summary": "wind 25-30 kt · 1004 mb · Medium",
+    "started_at": "2026-12-19T18:00:00+00:00",
+    "updated_at": "2026-12-19T18:00:00+00:00",
+    "location_text": "10.0S 163.2W",
+    "lat": -10.0,
+    "lon": -163.2,
+    "source_primary": "JTWC-ABPW",
+    "source_secondary": "disturbance",
+    "status": "active",
+    "map_url": "https://www.google.com/maps?q=-10.0,-163.2",
+    "official_link": "https://www.google.com/maps?q=-10.0,-163.2",
+    "country_code": null,
+    "payload": {
+      "item_type": "disturbance",
+      "source": "jtwc_abpw",
+      "source_key": "jtwc_abpw|south_pacific_area|invest_07p",
+      "content_hash": "2e2c888a8de5d2e5",
+      "platform_summary": "10.0S 163.2W | winds 25-30 kt | 1004 mb | MEDIUM",
+      "platform_location": "10.0S 163.2W",
+      "wind": "25-30 kt",
+      "risk_48h": null,
+      "risk_7d": null,
+      "next_update": null,
+      "raw_text": "(1) THE AREA OF CONVECTION (INVEST 07P) PREVIOUSLY LOCATED NEAR \n10.0S 164.0W IS NOW LOCATED NEAR 10.0S 163.2W, APPROXIMATELY 464 NM \nEAST OF SWAINS ISLAND. ANIMATED ENHANCED INFRARED (EIR) SATELLITE \nIMAGERY DEPICTS A COMPACT, SLOWLY CONSOLIDATING LOW-LEVEL CIRCULATION \nWITH FLARING, DEEP CONVECTION ALONG THE NORTHERN AND SOUTHEASTERN \nPERIPHERIES. A 190732Z ASCAT-B PASS REVEALS A LOOSELY DEFINED SURFACE \nCIRCULATION WITH WINDS UP TO 25KTS WITHIN THE NORTHERN SEMICIRCLE. \nENVIRONMENTAL ANALYSIS INDICATES FAVORABLE CONDITIONS FOR DEVELOPMENT \nWITH MODERATE VERTICAL WIND SHEAR (15-20 KTS), GOOD RADIAL OUTFLOW, \nAND WARM SEA SURFACE TEMPERATURES (29-30 C). GLOBAL DETERMINISTIC AND \nENSEMBLE MODELS DEPICT GRADUAL DEVELOPMENT OVER THE NEXT 24-48 HOURS \nAS THE SYSTEM TRAVELS EAST-SOUTHEASTWARD. MAXIMUM SUSTAINED SURFACE \nWINDS ARE ESTIMATED AT 25 TO 30 KNOTS. MINIMUM SEA LEVEL PRESSURE IS \nESTIMATED TO BE NEAR 1004 MB. THE POTENTIAL FOR THE DEVELOPMENT OF A \nSIGNIFICANT TROPICAL CYCLONE WITHIN THE NEXT 24 HOURS IS UPGRADED TO \nMEDIUM.",
+      "metadata": {
+        "basin_section": "SOUTH PACIFIC AREA (WEST COAST OF SOUTH AMERICA TO 135 EAST)",
+        "invest_id": "07P",
+        "lat": -10.0,
+        "lon": -163.2,
+        "wind_kt_min": 25,
+        "wind_kt_max": 30,
+        "wind_kt": 30,
+        "pressure_mb": 1004,
+        "development_phrase": "UPGRADED TO",
+        "development_level": "MEDIUM",
+        "bulletin_issue_at": "2026-12-19T18:00:00+00:00"
+      }
+    },
+    "member_event_ids": [
+      340455
+    ],
+    "occurred_at": "2026-12-19T18:00:00+00:00",
+    "published_at": "2026-12-19T18:00:00+00:00",
+    "fetched_at": "2026-12-19T18:00:00+00:00",
+    "display_zh": {
+      "title": "台风INVEST 07P",
+      "region": "",
+      "summary": ""
+    }
+  },
+  {
+    "id": 341801,
+    "group_key": "typhoon|TC|jtwc_abio|jtwc_abio|north_indian_ocean_area|invest_95b|c92db22b38e2b558",
+    "event_type": "typhoon",
+    "severity_level": "low",
+    "severity_color": "low",
+    "title": "INVEST 95B",
+    "summary": "wind 23-28 kt · 1009 mb · Low",
+    "started_at": "2026-12-19T18:00:00+00:00",
+    "updated_at": "2026-12-19T18:00:00+00:00",
+    "location_text": "3.9N 82.6E",
+    "lat": 3.9,
+    "lon": 82.6,
+    "source_primary": "JTWC-ABIO",
+    "source_secondary": "disturbance",
+    "status": "active",
+    "map_url": "https://www.google.com/maps?q=3.9,82.6",
+    "official_link": "https://www.google.com/maps?q=3.9,82.6",
+    "country_code": null,
+    "payload": {
+      "item_type": "disturbance",
+      "source": "jtwc_abio",
+      "source_key": "jtwc_abio|north_indian_ocean_area|invest_95b",
+      "content_hash": "c92db22b38e2b558",
+      "platform_summary": "3.9N 82.6E | winds 23-28 kt | 1009 mb | LOW",
+      "platform_location": "3.9N 82.6E",
+      "wind": "23-28 kt",
+      "risk_48h": null,
+      "risk_7d": null,
+      "next_update": null,
+      "raw_text": "(1) THE AREA OF CONVECTION (INVEST 95B) PREVIOUSLY LOCATED NEAR \n3.5N 82.8E IS NOW LOCATED NEAR 3.9N 82.6E, APPROXIMATELY 244 NM \nSOUTHEAST OF COLOMBO. ANIMATED ENHANCED INFRARED (EIR) SATELLITE IMAGERY \nDEPICTS PERSISTENT CONVECTION CONCENTRATED OVER THE NORTHERN PERIPHERY \nOF AN OBSCURED LOWER-LEVEL CIRCULATION. ENVIRONMENTAL ANALYSIS INDICATES \nA MARGINALLY FAVORABLE AREA FOR DEVELOPMENT WITH HIGH VERTICAL WIND \nSHEAR (25-30 KTS), ROBUST UPPER-LEVEL DIVERGENCE, AND WARM SEA SURFACE \nTEMPERATURES (28-29C). GLOBAL DETERMINISTIC AND ENSEMBLE MODELS DEPICT \nMARGINAL DEVELOPMENT OVER THE NEXT 48 HOURS, WITH THE SYSTEM TRACKING \nNORTH-NORTHWESTWARD. MAXIMUM SUSTAINED SURFACE WINDS ARE ESTIMATED AT 23 \nTO 28 KNOTS. MINIMUM SEA LEVEL PRESSURE IS ESTIMATED TO BE NEAR 1009 MB. \nTHE POTENTIAL FOR THE DEVELOPMENT OF A SIGNIFICANT TROPICAL CYCLONE \nWITHIN THE NEXT 24 HOURS REMAINS LOW.",
+      "metadata": {
+        "basin_section": "NORTH INDIAN OCEAN AREA (MALAY PENINSULA WEST TO COAST OF AFRICA)",
+        "invest_id": "95B",
+        "lat": 3.9,
+        "lon": 82.6,
+        "wind_kt_min": 23,
+        "wind_kt_max": 28,
+        "wind_kt": 28,
+        "pressure_mb": 1009,
+        "development_phrase": "REMAINS",
+        "development_level": "LOW",
+        "bulletin_issue_at": "2026-12-19T18:00:00+00:00"
+      }
+    },
+    "member_event_ids": [
+      340454
+    ],
+    "occurred_at": "2026-12-19T18:00:00+00:00",
+    "published_at": "2026-12-19T18:00:00+00:00",
+    "fetched_at": "2026-12-19T18:00:00+00:00",
+    "display_zh": {
+      "title": "INVEST 95B 热带扰动",
+      "region": "北纬3.9度 东经82.6度海域",
+      "summary": "风速23至28节，气压1009百帕，级别为低"
+    }
+  },
+  {
+    "id": 341799,
+    "group_key": "typhoon|TC|jtwc_abpw|jtwc_abpw|south_pacific_area|invest_94p|9205474d2b55e78b",
+    "event_type": "typhoon",
+    "severity_level": "low",
+    "severity_color": "low",
+    "title": "INVEST 94P",
+    "summary": "wind 13-18 kt · 1005 mb · Low",
+    "started_at": "2026-12-19T18:00:00+00:00",
+    "updated_at": "2026-12-19T18:00:00+00:00",
+    "location_text": "9.4S 151.0W",
+    "lat": -9.4,
+    "lon": -151.0,
+    "source_primary": "JTWC-ABPW",
+    "source_secondary": "disturbance",
+    "status": "active",
+    "map_url": "https://www.google.com/maps?q=-9.4,-151.0",
+    "official_link": "https://www.google.com/maps?q=-9.4,-151.0",
+    "country_code": null,
+    "payload": {
+      "item_type": "disturbance",
+      "source": "jtwc_abpw",
+      "source_key": "jtwc_abpw|south_pacific_area|invest_94p",
+      "content_hash": "9205474d2b55e78b",
+      "platform_summary": "9.4S 151.0W | winds 13-18 kt | 1005 mb | LOW",
+      "platform_location": "9.4S 151.0W",
+      "wind": "13-18 kt",
+      "risk_48h": null,
+      "risk_7d": null,
+      "next_update": null,
+      "raw_text": "(2) THE AREA OF CONVECTION (INVEST 94P) PREVIOUSLY LOCATED NEAR \n9.0S 151.4W IS NOW LOCATED NEAR 9.4S 151.0W, APPROXIMATELY 433 NM \nNORTH OF BORA BORA. ANIMATED ENHANCED INFRARED (EIR) SATELLITE IMAGERY \nDEPICTS FRAGMENTED CONVECTIVE BANDING DISPLACED FAR TO THE NORTH OF \nTHE BROAD LOW-LEVEL CIRCULATION. ENVIRONMENTAL ANALYSIS REVEALS \nFAVORABLE CONDITIONS FOR FURTHER DEVELOPMENT, WITH LOW VERTICAL WIND \nSHEAR (10-15 KTS), WARM SEA SURFACE TEMPERATURES (29-30 C), AND \nMODERATE POLEWARD OUTFLOW. GLOBAL DETERMINISTIC AND ENSEMBLE MODELS \nCONTINUE TO AGREE ON FURTHER DEVELOPMENT OF 94P AND PROJECT A \nGENERALLY SOUTHWARD TRACK. MAXIMUM SUSTAINED SURFACE WINDS ARE \nESTIMATED AT 13 TO 18 KNOTS. MINIMUM SEA LEVEL PRESSURE IS ESTIMATED \nTO BE NEAR 1005 MB. THE POTENTIAL FOR THE DEVELOPMENT OF A SIGNIFICANT \nTROPICAL CYCLONE WITHIN THE NEXT 24 HOURS REMAINS LOW.",
+      "metadata": {
+        "basin_section": "SOUTH PACIFIC AREA (WEST COAST OF SOUTH AMERICA TO 135 EAST)",
+        "invest_id": "94P",
+        "lat": -9.4,
+        "lon": -151.0,
+        "wind_kt_min": 13,
+        "wind_kt_max": 18,
+        "wind_kt": 18,
+        "pressure_mb": 1005,
+        "development_phrase": "REMAINS",
+        "development_level": "LOW",
+        "bulletin_issue_at": "2026-12-19T18:00:00+00:00"
+      }
+    },
+    "member_event_ids": [
+      340456
+    ],
+    "occurred_at": "2026-12-19T18:00:00+00:00",
+    "published_at": "2026-12-19T18:00:00+00:00",
+    "fetched_at": "2026-12-19T18:00:00+00:00",
+    "display_zh": {
+      "title": "台风INVEST 94P",
+      "region": "",
+      "summary": ""
+    }
+  },
+  {
+    "id": 341802,
+    "group_key": "volcano|e50d887203dc1e9767a2e62d924e8dd67d8b54ce",
+    "event_type": "volcano",
+    "severity_level": "high",
+    "severity_color": "high",
+    "title": "Kilauea",
+    "summary": "VRP 164.22 MW · VIIRS375 / VIIRS · 10.93 km",
+    "started_at": "2026-12-19T12:12:02+00:00",
+    "updated_at": "2026-12-19T12:12:02+00:00",
+    "location_text": "Kilauea",
+    "lat": null,
+    "lon": null,
+    "source_primary": "MIROVA",
+    "source_secondary": "VIIRS375 / VIIRS",
+    "status": "active",
+    "map_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR375.php?volcano_id=332010",
+    "official_link": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR375.php?volcano_id=332010",
+    "country_code": null,
+    "payload": {
+      "volcano_id": "332010",
+      "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR.php?volcano_id=332010",
+      "vrp_mw": 164.22,
+      "distance_km": 11.35,
+      "sensor": "VIIRS",
+      "row_class": [
+        "moderate",
+        "high"
+      ],
+      "source_page": "https://www.mirovaweb.it/NRT/",
+      "sensors": [
+        "VIIRS375",
+        "VIIRS"
+      ],
+      "reports": [
+        {
+          "volcano_id": "332010",
+          "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR375.php?volcano_id=332010",
+          "vrp_mw": 81.79,
+          "distance_km": 10.93,
+          "sensor": "VIIRS375",
+          "row_class": [
+            "moderate"
+          ],
+          "source_page": "https://www.mirovaweb.it/NRT/"
+        },
+        {
+          "volcano_id": "332010",
+          "volcano_url": "https://www.mirovaweb.it/NRT/volcanoDetails_VIR.php?volcano_id=332010",
+          "vrp_mw": 164.22,
+          "distance_km": 11.35,
+          "sensor": "VIIRS",
+          "row_class": [
+            "high"
+          ],
+          "source_page": "https://www.mirovaweb.it/NRT/"
+        }
+      ],
+      "merged_count": 2
+    },
+    "member_event_ids": [
+      340453
+    ],
+    "occurred_at": "2026-12-19T12:12:02+00:00",
+    "published_at": "2026-12-19T12:12:02+00:00",
+    "fetched_at": "2026-12-19T12:12:02+00:00",
+    "display_zh": {
+      "title": "基拉韦厄火山",
+      "region": "基拉韦厄",
+      "summary": ""
+    }
+  },
+  {
+    "id": 341803,
+    "group_key": "earthquake|us7000u78j",
+    "event_type": "earthquake",
+    "severity_level": "moderate",
+    "severity_color": "moderate",
+    "title": "M 5.7 - 252 km SE of Masohi, Indonesia",
+    "summary": "252 km SE of Masohi, Indonesia",
+    "started_at": "2026-12-19T06:03:01.622000+00:00",
+    "updated_at": "2026-12-19T08:11:41.802000+00:00",
+    "location_text": "252 km SE of Masohi, Indonesia",
+    "lat": -5.059,
+    "lon": 130.4188,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78j",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78j",
+    "country_code": null,
+    "payload": {
+      "mag": 5.7,
+      "depth_km": 10.0,
+      "place": "252 km SE of Masohi, Indonesia",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u78j.geojson",
+      "alert": "green",
+      "sig": 500,
+      "tsunami": 0,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      340446
+    ],
+    "occurred_at": "2026-12-19T06:03:01.622000+00:00",
+    "published_at": "2026-12-19T06:03:01.622000+00:00",
+    "fetched_at": "2026-12-19T06:03:01.622000+00:00",
+    "display_zh": {
+      "title": "5.7级地震",
+      "region": "印度尼西亚 · 马索希东南约252公里",
+      "summary": ""
+    }
+  },
+  {
+    "id": 341804,
+    "group_key": "earthquake|us7000u78e",
+    "event_type": "earthquake",
+    "severity_level": "moderate",
+    "severity_color": "moderate",
+    "title": "M 5.5 - 56 km S of Champerico, Guatemala",
+    "summary": "56 km S of Champerico, Guatemala",
+    "started_at": "2026-12-19T04:56:46.701000+00:00",
+    "updated_at": "2026-12-19T11:36:45.538000+00:00",
+    "location_text": "56 km S of Champerico, Guatemala",
+    "lat": 13.7809,
+    "lon": -91.9133,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78e",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78e",
+    "country_code": null,
+    "payload": {
+      "mag": 5.5,
+      "depth_km": 35.0,
+      "place": "56 km S of Champerico, Guatemala",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u78e.geojson",
+      "alert": "green",
+      "sig": 468,
+      "tsunami": 0,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      340447
+    ],
+    "occurred_at": "2026-12-19T04:56:46.701000+00:00",
+    "published_at": "2026-12-19T04:56:46.701000+00:00",
+    "fetched_at": "2026-12-19T04:56:46.701000+00:00",
+    "display_zh": {
+      "title": "危地马拉昌佩里科以南 56公里发生 5.5 级地震",
+      "region": "危地马拉昌佩里科以南约56公里",
+      "summary": ""
+    }
+  },
+  {
+    "id": 341805,
+    "group_key": "earthquake|us7000u78b",
+    "event_type": "earthquake",
+    "severity_level": "moderate",
+    "severity_color": "moderate",
+    "title": "M 5.3 - 45 km SSE of Champerico, Guatemala",
+    "summary": "45 km SSE of Champerico, Guatemala",
+    "started_at": "2026-12-19T04:12:31.922000+00:00",
+    "updated_at": "2026-12-19T13:51:19.497000+00:00",
+    "location_text": "45 km SSE of Champerico, Guatemala",
+    "lat": 13.8943,
+    "lon": -91.8242,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78b",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78b",
+    "country_code": null,
+    "payload": {
+      "mag": 5.3,
+      "depth_km": 35.0,
+      "place": "45 km SSE of Champerico, Guatemala",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u78b.geojson",
+      "alert": null,
+      "sig": 435,
+      "tsunami": 0,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      340448
+    ],
+    "occurred_at": "2026-12-19T04:12:31.922000+00:00",
+    "published_at": "2026-12-19T04:12:31.922000+00:00",
+    "fetched_at": "2026-12-19T04:12:31.922000+00:00",
+    "display_zh": {
+      "title": "地震",
+      "region": "危地马拉香佩里科东南偏南约45公里",
+      "summary": ""
+    }
+  },
+  {
+    "id": 341806,
+    "group_key": "earthquake|us7000u775",
+    "event_type": "earthquake",
+    "severity_level": "moderate",
+    "severity_color": "moderate",
+    "title": "M 5.0 - central Mid-Atlantic Ridge",
+    "summary": "central Mid-Atlantic Ridge",
+    "started_at": "2026-12-18T23:00:13.875000+00:00",
+    "updated_at": "2026-12-18T23:32:12.040000+00:00",
+    "location_text": "central Mid-Atlantic Ridge",
+    "lat": 1.0695,
+    "lon": -26.4298,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u775",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u775",
+    "country_code": null,
+    "payload": {
+      "mag": 5.0,
+      "depth_km": 10.0,
+      "place": "central Mid-Atlantic Ridge",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u775.geojson",
+      "alert": null,
+      "sig": 385,
+      "tsunami": 0,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      340449
+    ],
+    "occurred_at": "2026-12-18T23:00:13.875000+00:00",
+    "published_at": "2026-12-18T23:00:13.875000+00:00",
+    "fetched_at": "2026-12-18T23:00:13.875000+00:00",
+    "display_zh": {
+      "title": "中大西洋海岭 5.0级地震",
+      "region": "中大西洋海岭",
+      "summary": ""
+    }
+  },
+  {
+    "id": 341807,
+    "group_key": "earthquake|us7000u76t",
+    "event_type": "earthquake",
+    "severity_level": "moderate",
+    "severity_color": "moderate",
+    "title": "M 5.1 - 100 km W of El Aguilar, Argentina",
+    "summary": "100 km W of El Aguilar, Argentina",
+    "started_at": "2026-12-18T22:38:17.823000+00:00",
+    "updated_at": "2026-12-18T22:52:17.040000+00:00",
+    "location_text": "100 km W of El Aguilar, Argentina",
+    "lat": -23.1934,
+    "lon": -66.6654,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76t",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76t",
+    "country_code": null,
+    "payload": {
+      "mag": 5.1,
+      "depth_km": 202.816,
+      "place": "100 km W of El Aguilar, Argentina",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u76t.geojson",
+      "alert": null,
+      "sig": 400,
+      "tsunami": 0,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      340450
+    ],
+    "occurred_at": "2026-12-18T22:38:17.823000+00:00",
+    "published_at": "2026-12-18T22:38:17.823000+00:00",
+    "fetched_at": "2026-12-18T22:38:17.823000+00:00",
+    "display_zh": {
+      "title": "5.1级地震",
+      "region": "阿根廷埃尔阿吉拉尔以西约100公里",
+      "summary": ""
+    }
+  },
+  {
+    "id": 341808,
+    "group_key": "earthquake|us7000u76p",
+    "event_type": "earthquake",
+    "severity_level": "moderate",
+    "severity_color": "moderate",
+    "title": "M 5.6 - 244 km N of Saipan, Northern Mariana Islands",
+    "summary": "244 km N of Saipan, Northern Mariana Islands",
+    "started_at": "2026-12-18T22:28:12.078000+00:00",
+    "updated_at": "2026-12-19T16:38:27.186000+00:00",
+    "location_text": "244 km N of Saipan, Northern Mariana Islands",
+    "lat": 17.4092,
+    "lon": 145.9585,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76p",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76p",
+    "country_code": null,
+    "payload": {
+      "mag": 5.6,
+      "depth_km": 112.588,
+      "place": "244 km N of Saipan, Northern Mariana Islands",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u76p.geojson",
+      "alert": "green",
+      "sig": 483,
+      "tsunami": 0,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      340451
+    ],
+    "occurred_at": "2026-12-18T22:28:12.078000+00:00",
+    "published_at": "2026-12-18T22:28:12.078000+00:00",
+    "fetched_at": "2026-12-18T22:28:12.078000+00:00",
+    "display_zh": {
+      "title": "5.6级地震",
+      "region": "北马里亚纳群岛塞班岛以北约244公里",
+      "summary": ""
+    }
+  },
+  {
+    "id": 341809,
+    "group_key": "earthquake|us7000u76d",
+    "event_type": "earthquake",
+    "severity_level": "moderate",
+    "severity_color": "moderate",
+    "title": "M 5.0 - 57 km WSW of Puerto Madero, Mexico",
+    "summary": "57 km WSW of Puerto Madero, Mexico",
+    "started_at": "2026-12-18T22:11:23.794000+00:00",
+    "updated_at": "2026-12-18T22:29:50.040000+00:00",
+    "location_text": "57 km WSW of Puerto Madero, Mexico",
+    "lat": 14.553,
+    "lon": -92.9272,
+    "source_primary": "USGS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76d",
+    "official_link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76d",
+    "country_code": null,
+    "payload": {
+      "mag": 5.0,
+      "depth_km": 86.06,
+      "place": "57 km WSW of Puerto Madero, Mexico",
+      "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us7000u76d.geojson",
+      "alert": null,
+      "sig": 385,
+      "tsunami": 0,
+      "source_page": "https://earthquake.usgs.gov/earthquakes/map"
+    },
+    "member_event_ids": [
+      340452
+    ],
+    "occurred_at": "2026-12-18T22:11:23.794000+00:00",
+    "published_at": "2026-12-18T22:11:23.794000+00:00",
+    "fetched_at": "2026-12-18T22:11:23.794000+00:00",
+    "display_zh": {
+      "title": "5.0级地震",
+      "region": "墨西哥普韦尔托马德罗西南偏西约57公里",
+      "summary": ""
+    }
+  },
+  {
+    "id": 341810,
+    "group_key": "drought|f03e6cd436f4602c02dc602f91582779adb33702",
+    "event_type": "drought",
+    "severity_level": "orange",
+    "severity_color": "orange",
+    "title": "Drought in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Singapore, Vietnam",
+    "summary": "Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Singapore, Vietnam",
+    "started_at": "2026-03-21T00:00:00+00:00",
+    "updated_at": "2026-12-19T18:07:13.364514+00:00",
+    "location_text": "Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Singapore, Vietnam",
+    "lat": 13.746,
+    "lon": 107.999,
+    "source_primary": "GDACS",
+    "source_secondary": null,
+    "status": "active",
+    "map_url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=23&eventtype=DR",
+    "official_link": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=23&eventtype=DR",
+    "country_code": null,
+    "payload": {
+      "eventid": "1018545",
+      "eventtype": "DR",
+      "episodeid": "23",
+      "alertlevel": "orange",
+      "report_url": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=23&eventtype=DR",
+      "geometry_url": null,
+      "details_url": null,
+      "source_page": "https://www.gdacs.org/Alerts/",
+      "is_current": true,
+      "glide": "DR-2026-000219-BRN",
+      "raw": {
+        "type": "Feature",
+        "bbox": [
+          107.999,
+          13.746,
+          107.999,
+          13.746
+        ],
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            107.999,
+            13.746
+          ]
+        },
+        "properties": {
+          "eventtype": "DR",
+          "eventid": 1018545,
+          "episodeid": 23,
+          "eventname": "South-East Asia-2026",
+          "glide": "DR-2026-000219-BRN",
+          "name": "Drought in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Singapore, Vietnam",
+          "description": "Drought in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Singapore, Vietnam",
+          "htmldescription": "Orange Drought in Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Singapore, Vietnam from: 21 Mar 2026  to: 17 Dec 2026 .",
+          "icon": "https://www.gdacs.org/images/gdacs_icons/maps/Orange/DR.png",
+          "iconoverall": "https://www.gdacs.org/images/gdacs_icons/maps/Orange/DR.png",
+          "url": {
+            "geometry": "https://www.gdacs.org/gdacsapi/api/polygons/getgeometry?eventtype=DR&eventid=1018545&episodeid=23",
+            "report": "https://www.gdacs.org/report.aspx?eventid=1018545&episodeid=23&eventtype=DR",
+            "details": "https://www.gdacs.org/gdacsapi/api/events/geteventdata?eventtype=DR&eventid=1018545"
+          },
+          "alertlevel": "Orange",
+          "alertscore": 2,
+          "episodealertlevel": "Orange",
+          "episodealertscore": 1.25,
+          "istemporary": "false",
+          "iscurrent": "true",
+          "country": "Brunei, Indonesia, Cambodia, Laos, Malaysia, Papua New Guinea, Philippines, Singapore, Vietnam",
+          "fromdate": "2026-03-21T00:00:00",
+          "todate": "2026-12-17T00:00:00",
+          "datemodified": "2026-12-19T05:51:41",
+          "iso3": "BRN",
+          "source": "GDO",
+          "sourceid": "",
+          "polygonlabel": "Centroid",
+          "Class": "Point_Centroid",
+          "affectedcountries": [
+            {
+              "iso2": "BN",
+              "iso3": "BRN",
+              "countryname": "Brunei"
+            },
+            {
+              "iso2": "ID",
+              "iso3": "IDN",
+              "countryname": "Indonesia"
+            },
+            {
+              "iso2": "KH",
+              "iso3": "KHM",
+              "countryname": "Cambodia"
+            },
+            {
+              "iso2": "LA",
+              "iso3": "LAO",
+              "countryname": "Laos"
+            },
+            {
+              "iso2": "MY",
+              "iso3": "MYS",
+              "countryname": "Malaysia"
+            },
+            {
+              "iso2": "PG",
+              "iso3": "PNG",
+              "countryname": "Papua New Guinea"
+            },
+            {
+              "iso2": "PH",
+              "iso3": "PHL",
+              "countryname": "Philippines"
+            },
+            {
+              "iso2": "SG",
+              "iso3": "SGP",
+              "countryname": "Singapore"
+            },
+            {
+              "iso2": "VN",
+              "iso3": "VNM",
+              "countryname": "Vietnam"
+            }
+          ],
+          "severitydata": {
+            "severity": 1594788.0,
+            "severitytext": "Medium impact for agricultural drought in 1594788 km2",
+            "severityunit": "km2"
+          }
+        }
+      },
+      "checked_at": "2026-12-19T18:07:13.364514+00:00",
+      "feed": "SEARCH"
+    },
+    "member_event_ids": [
+      340273
+    ],
+    "occurred_at": "2026-03-21T00:00:00+00:00",
+    "published_at": "2026-03-21T00:00:00+00:00",
+    "fetched_at": "2026-12-19T18:07:13.364514+00:00",
+    "display_zh": {
+      "title": "文莱、印度尼西亚、柬埔寨、老挝、马来西亚、巴布亚新几内亚、菲律宾、新加坡",
+      "region": "文莱、印度尼西亚、柬埔寨、老挝、马来西亚、巴布亚新几内亚、菲律宾、新加坡、越南",
+      "summary": ""
+    }
+  }
+]

@@ -34,7 +34,10 @@ class MarketFocusTests(unittest.TestCase):
         china = {r["date"]: r for r in data["XSHG"]["sessions"]}
         self.assertNotIn("2026-10-01", china)
         self.assertTrue(china["2026-11-23"]["break_start"].endswith("03:30:00+00:00"))
-        self.assertEqual(data["XSHG"]["valid_until"], "2026-12-31")
+        self.assertGreaterEqual(data["XSHG"]["valid_until"], "2027-12-31")
+        self.assertIn("2027-01-04", china)
+        for holiday in ("2027-01-01", "2027-02-05", "2027-02-14", "2027-10-01"):
+            self.assertNotIn(holiday, china)
         japan = {r["date"]: r for r in data["XTKS"]["sessions"]}
         self.assertNotIn("2026-11-23", japan)
         self.assertTrue(japan["2026-11-24"]["close"].endswith("06:30:00+00:00"))

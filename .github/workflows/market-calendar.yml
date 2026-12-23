@@ -1,0 +1,42 @@
+name: Refresh market calendars
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/build_market_calendar.py', '.github/workflows/market-calendar.yml']
+  schedule:
+    - cron: '23 3 * * 2,5'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -r requirements.txt 'exchange-calendars>=4.13.4,<5'
+      - run: python scripts/build_market_calendar.py
+      - run: |
+          python -m unittest discover -s tests -p test_market_focus.py
+          node tests/test_market_sessions.mjs
+          node tests/test_activity_ui.mjs
+      - name: Publish changed calendar only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add sources/market_sessions.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh exchange sessions"
+          gh auth setup-git
+          git push origin HEAD:main

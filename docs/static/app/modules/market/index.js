@@ -1,6 +1,6 @@
 import { clearElement, setEmpty, setError, setLoading } from "../../core/dom.js?v=46";
 import { renderFreshness } from "../../core/export-meta.js?v=63";
-import { marketSession } from "./session.js?v=59";
+import { marketSession } from "./session.js?v=60";
 
 const marketLabels = {
   nasdaq: { name: "NASDAQ Composite", symbol: "^IXIC" },
@@ -52,7 +52,7 @@ export function createMarketModule(ctx) {
       element.textContent = session.label;
       element.dataset.state = session.state;
       element.closest(".market-snapshot-row").dataset.sessionState = session.state;
-      element.title = session.detail;
+      element.title = [session.detail, element.closest(".market-snapshot-row").title].filter(Boolean).join("\n");
     });
   }
 

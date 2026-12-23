@@ -21,5 +21,7 @@ def get_market_calendar(now=None):
     for name, data in source["calendars"].items():
         calendars[name] = {**{k: data[k] for k in ("timezone", "valid_from", "valid_until")},
                           "sessions": [row for row in data["sessions"] if start.isoformat() <= row["date"] <= end.isoformat()]}
+        if data.get("provisional_from"):
+            calendars[name]["provisional_from"] = data["provisional_from"]
     return {"generated_at": now.isoformat(), "expires_at": (now + timedelta(days=7)).isoformat(),
             "mapping": MAPPING, "calendars": calendars, "basis": source["generator"]}

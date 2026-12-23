@@ -1,3 +1,25 @@
+// Nasdaq 23/5 starts Sunday Dec 6, 2026 at 21:00 ET. Anchor to the
+// following trading day's 09:30 ET open, after any weekend DST change.
+function usSession(rows, now) {
+  const hour = 3600000;
+  const note = "美股股票交易时段，现货指数可能仍为收盘值。";
+  for (const row of rows) {
+    const open = Date.parse(row.open), close = Date.parse(row.close);
+    const overnight = open - 12.5 * hour;
+    const pre = open - 5.5 * hour;
+    // Nasdaq closes extended trading at 17:00 ET on 13:00 early closes.
+    if (now >= close + 4 * hour) continue;
+    if (now < overnight) {
+      return {state: "closed", label: "休市", detail: "下次夜盘 " + new Date(overnight).toLocaleString()};
+    }
+    if (now < pre) return {state: "overnight", label: "夜盘", detail: note};
+    if (now < open) return {state: "pre", label: "盘前", detail: note};
+    if (now < close) return {state: "open", label: "交易中", detail: "美股常规交易时段，指数报价可能延迟。"};
+    return {state: "post", label: "盘后", detail: note};
+  }
+  return null;
+}
+
 export function marketSession(key, payload, now = Date.now()) {
   const unknown = {state: "unknown", label: "状态待确认", detail: "交易日历不可用或已超出有效范围"};
   const calendar = payload?.calendars?.[payload?.mapping?.[key]];
@@ -7,6 +29,18 @@ export function marketSession(key, payload, now = Date.now()) {
   }).formatToParts(new Date(now)).map(part => [part.type, part.value]));
   const date = `${fields.year}-${fields.month}-${fields.day}`;
   if (date < calendar.valid_from || date > calendar.valid_until) return unknown;
+  if (payload.mapping[key] === "XNYS" && now >= Date.parse("2026-12-07T02:00:00Z")) {
+    return usSession(calendar.sessions, now) ?? unknown;
+  }
+  const session = regularSession(calendar, date, now);
+  if (calendar.provisional_from && date >= calendar.provisional_from) {
+    session.label += "·暂定";
+    session.detail = "按国务院假期推算，以交易所公告为准。" + session.detail;
+  }
+  return session;
+}
+
+function regularSession(calendar, date, now) {
   const row = calendar.sessions.find(item => item.date === date);
   const next = calendar.sessions.find(item => Date.parse(item.open) > now);
   const nextText = next ? `；下次开市 ${new Date(next.open).toLocaleString()}` : "";

@@ -17,6 +17,7 @@ import { createF1Module } from "./modules/f1/index.js?v=64";
 import { createFeedModule } from "./modules/feed/index.js?v=64";
 import { createNewsTimelineModule } from "./modules/news-timeline/index.js?v=68";
 
+import { createTiboModule } from "./tibo.js?v=1";
 import { createHistoryModule } from "./modules/history/index.js?v=67";
 
 function createContext() {
@@ -81,6 +82,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   ctx.lightbox = safeInit("lightbox", createLightboxModule, ctx, modules);
   ctx.theme = safeInit("theme", createThemeModule, ctx, modules);
+  ctx.tiboModule = safeInit("tibo", createTiboModule, ctx, modules);
   ctx.historyModule = safeInit("history", createHistoryModule, ctx, modules);
   ctx.f1Module = safeInit("f1", createF1Module, ctx, modules);
   ctx.layout = safeInit("layout", createLayoutModule, ctx, modules);
@@ -116,6 +118,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function updateRelativeTexts() {
+    ctx.tiboModule?.updateHeader();
     try { ctx.energyModule?.updateHeader?.(); } catch (error) { console.error("[relative update failed] energy", error); }
     try { ctx.marketModule?.updateHeader?.(); } catch (error) { console.error("[relative update failed] market", error); }
     try { ctx.spaceWeatherModule?.updateHeader?.(); } catch (error) { console.error("[relative update failed] space-weather", error); }

@@ -19,9 +19,11 @@ from storage import (  # noqa: E402
     cleanup_old_data,
     cleanup_orphaned_media_files,
     get_connection,
+    get_dashboard_snapshot,
     initialize_database,
     save_dashboard_snapshot,
 )
+from collectors.tibo import fetch_tibo  # noqa: E402
 from services.energy.pipeline import fetch_energy_once  # noqa: E402
 from services.energy.queries import get_energy_latest  # noqa: E402
 from services.market.pipeline import fetch_market_snapshots_once  # noqa: E402
@@ -101,6 +103,9 @@ def fetch_all(skip_fetch: bool) -> dict:
 
     db_path = str(DB_PATH)
     collect(attempts, "local_weather.json", lambda: refresh_local_weather_once(db_path=db_path, review_only=True))
+    collect_snapshot(
+        attempts, "tibo_reset.json", fetch_tibo, lambda _: "success", db_path=db_path,
+    )
     collect(attempts, "energy_latest.json", lambda: fetch_energy_once(db_path=db_path), evidence=("quotes_saved",))
     collect(attempts, "market_latest.json", lambda: fetch_market_snapshots_once(db_path=db_path))
     collect(attempts, "commodities_latest.json", lambda: fetch_commodities_once(db_path=db_path))
@@ -145,6 +150,7 @@ def export_all(attempts: dict) -> None:
         return combined[:len(weather)], combined[len(weather):]
 
     exports = {
+        "tibo_reset.json": lambda: get_dashboard_snapshot("tibo_reset.json", db_path=db_path) or {},
         "local_weather.json": lambda: get_local_weather(db_path=db_path),
         "market_calendar.json": get_market_calendar,
         "commodities_latest.json": lambda: get_commodities(db_path=db_path),

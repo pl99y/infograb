@@ -396,3 +396,19 @@ body.edit-layout-mode .panel-resize-y {
     display: none;
   }
 }
+#tibo:not([hidden]) {
+    display: grid;
+    text-align: center;
+    color: var(--text-sec);
+    text-decoration: none;
+    font: 600 12px/1.3 system-ui;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+#tibo small { font-size: 10px; font-weight: 400; }
+#tibo:hover small { text-decoration: underline; }
+#tibo.recent span { color: var(--accent-green, #22b986); }
+@media (max-width: 600px) {
+    .top-nav:has(#tibo:not([hidden])) .logo span { display: none; }
+    #tibo:not([hidden]) { font-size: 11px; }
+}

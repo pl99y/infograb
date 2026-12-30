@@ -8,7 +8,7 @@ import requests
 
 from collectors.common import utc_now_iso
 
-SPACE_LAUNCHES_URL = "https://space-data-api-46930537539.us-central1.run.app/api/public/launches/records"
+SPACE_LAUNCHES_URL = "https://spacedata.aei.org/api/public/launches/records"
 SPACE_LAUNCHES_SOURCE_NAME = "AEI Launch Records API"
 SPACE_LAUNCHES_REFERER = "https://spacedata.aei.org/"
 SPACE_LAUNCHES_BASE_PARAMS = [

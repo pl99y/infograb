@@ -8,10 +8,10 @@ import { createLightboxModule } from "./modules/lightbox/index.js?v=46";
 import { createLayoutModule } from "./modules/layout/index.js?v=46";
 import { createEnergyModule } from "./modules/energy/index.js?v=65";
 import { createMarketModule } from "./modules/market/index.js?v=64";
-import { createAviationModule } from "./modules/aviation/index.js?v=65";
+import { createAviationModule } from "./modules/aviation/index.js?v=66";
 import { createDisasterModule } from "./modules/disaster/index.js?v=63";
 import { createPublicHealthModule } from "./modules/public-health/index.js?v=63";
-import { createSpaceWeatherModule } from "./modules/space-weather/index.js?v=66";
+import { createSpaceWeatherModule } from "./modules/space-weather/index.js?v=67";
 import { createMndPlaModule } from "./modules/mnd-pla/index.js?v=69";
 import { createF1Module } from "./modules/f1/index.js?v=64";
 import { createFeedModule } from "./modules/feed/index.js?v=64";
@@ -49,10 +49,8 @@ function createContext() {
       translationCache: new Map(),
       lastEnergyFetchedAt: null,
       lastMarketFetchedAt: null,
-      lastAviationFetchedAt: null,
       lastDisasterFetchedAt: null,
       lastPublicHealthFetchedAt: null,
-      lastSpaceWeatherFetchedAt: null,
       lastMndPlaFetchedAt: null,
       lastNewsTimelineFetchedAt: null,
       lastF1FetchedAt: null,

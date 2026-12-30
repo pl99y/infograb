@@ -601,6 +601,36 @@ def parse_fr24_disruptions(
     period: str = "live",
     direction: str = "departures",
 ) -> list[AirportDisruption]:
+    # Current FR24 markup includes a chart cell between airport and index.
+    records = []
+    for row in BeautifulSoup(html, "html.parser").select("table tr"):
+        cells = row.find_all("td", recursive=False)
+        if len(cells) != 9:
+            continue
+        rank, airport, _, index, canceled, cp, delayed, dp, delay = [
+            cell.get_text(" ", strip=True) for cell in cells
+        ]
+        code = re.search(r"\b([A-Z0-9]{3})\s+Airport IATA code", airport)
+        name = cells[1].select_one("a")
+        if not code or not name or not (cp.endswith("%") and dp.endswith("%") and delay.endswith("min")):
+            continue
+        flag = cells[1].select_one("img[src]")
+        country = re.search(r"/flags-small/([a-z-]+)\.svg", flag["src"]) if flag else None
+        try:
+            records.append(AirportDisruption(
+                rank=int(rank), airport_name=name.get_text(" ", strip=True), iata=code[1],
+                country=country[1].replace("-", " ").title() if country else None,
+                disruption_index=float(index), canceled_flights=int(canceled),
+                canceled_percent=float(cp[:-1]), delayed_flights=int(delayed),
+                delayed_percent=float(dp[:-1]), average_delay_min=int(delay[:-3]),
+                region=region, period=period, direction=direction,
+                source_name="Flightradar24", source_url=source_url,
+            ))
+        except ValueError:
+            continue
+    if records:
+        return records
+
     text = _clean_text_from_html(html)
     start_marker = "Rank Flightradar24 disruption index Canceled flights Delayed flights Average delay Name Country"
     end_marker = "Sort by:"

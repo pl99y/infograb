@@ -1,6 +1,6 @@
 import { setError, setLoading } from "../../core/dom.js?v=46";
 import { STORAGE_KEYS } from "../../core/constants.js?v=46";
-import { renderFreshness } from "../../core/export-meta.js?v=63";
+import { renderTabFreshness } from "../../core/tab-freshness.js";
 import { renderAviationAlerts } from "./render-alerts.js?v=65";
 import { renderAviationDisruptions } from "./render-disruptions.js?v=46";
 
@@ -19,11 +19,15 @@ export function createAviationModule(ctx) {
 
     alertsPanel?.classList.toggle("active", ctx.state.aviationTab === "alerts");
     disruptionsPanel?.classList.toggle("active", ctx.state.aviationTab === "disruptions");
+    updateHeader();
     ctx.store.set(STORAGE_KEYS.aviationTab, ctx.state.aviationTab);
   }
 
   function updateHeader() {
-    renderFreshness(updatedAt, ["aviation_alerts.json", "aviation_disruptions.json"], ctx.state.lastAviationFetchedAt);
+    renderTabFreshness(updatedAt, tabs?.querySelectorAll(".aviation-tab-btn"), "tab", ctx.state.aviationTab, {
+      alerts: "aviation_alerts.json", disruptions: "aviation_disruptions.json",
+    }, ctx.state.aviationTab === "alerts" ? ctx.state.aviationAlerts?.[0]?.fetched_at
+      : ctx.state.aviationDisruptions?.[0]?.fetched_at);
   }
 
   async function refresh() {
@@ -42,18 +46,9 @@ export function createAviationModule(ctx) {
       renderAviationAlerts(alertsContainer, ctx.state.aviationAlerts);
       renderAviationDisruptions(disruptionsContainer, ctx.state.aviationDisruptions);
 
-      const timestamps = [...ctx.state.aviationAlerts, ...ctx.state.aviationDisruptions]
-        .map((item) => item.fetched_at)
-        .filter(Boolean)
-        .map((value) => new Date(value).getTime())
-        .filter((value) => !Number.isNaN(value));
-
-      const fallbackUpdatedAt = timestamps.length > 0 ? new Date(Math.max(...timestamps)).toISOString() : null;
-      ctx.state.lastAviationFetchedAt = fallbackUpdatedAt;
       updateHeader();
     } catch (error) {
       console.error("Failed to load aviation data:", error);
-      ctx.state.lastAviationFetchedAt = null;
       updateHeader();
       setError(alertsContainer, "异常航班加载失败。");
       setError(disruptionsContainer, "机场扰动加载失败。");

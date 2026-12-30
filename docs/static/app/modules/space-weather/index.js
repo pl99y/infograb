@@ -1,6 +1,6 @@
 import { clearElement, setEmpty, setError, setLoading } from "../../core/dom.js?v=46";
 import { formatAbsoluteLocalDateTime, formatRelativeLocalTime } from "../../core/time.js?v=46";
-import { renderFreshness } from "../../core/export-meta.js?v=63";
+import { renderTabFreshness } from "../../core/tab-freshness.js";
 
 const DEFAULT_DAY_LABELS = ["第 1 天", "第 2 天", "第 3 天"];
 
@@ -374,6 +374,7 @@ export function createSpaceWeatherModule(ctx) {
 
   function setActiveTab(tabName) {
     activeTab = tabName;
+    updateHeader();
 
     tabButtons.forEach((button) => {
       const isActive = button.getAttribute("data-space-weather-tab") === tabName;
@@ -401,7 +402,13 @@ export function createSpaceWeatherModule(ctx) {
   }
 
   function updateHeader() {
-    renderFreshness(updatedAt, ["space_launches_latest.json", "space_weather_alerts.json", "space_weather_forecast.json"], ctx.state.lastSpaceWeatherFetchedAt);
+    const {spaceLaunches, spaceWeatherAlerts, spaceWeatherForecast} = ctx.state;
+    renderTabFreshness(updatedAt, tabButtons, "spaceWeatherTab", activeTab, {
+      launches: "space_launches_latest.json", alerts: "space_weather_alerts.json",
+      forecast: "space_weather_forecast.json",
+    }, pickLatestTimestamp(activeTab === "alerts" ? spaceWeatherAlerts : [],
+      activeTab === "forecast" ? spaceWeatherForecast : null,
+      activeTab === "launches" ? spaceLaunches : null));
   }
 
   async function refresh() {
@@ -419,14 +426,12 @@ export function createSpaceWeatherModule(ctx) {
       ctx.state.spaceLaunches = launches || { items: [] };
       ctx.state.spaceWeatherAlerts = Array.isArray(alerts) ? alerts : [];
       ctx.state.spaceWeatherForecast = forecast || null;
-      ctx.state.lastSpaceWeatherFetchedAt = pickLatestTimestamp(ctx.state.spaceWeatherAlerts, ctx.state.spaceWeatherForecast, ctx.state.spaceLaunches);
       renderLaunches(launchesContainer, ctx.state.spaceLaunches);
       renderAlerts(alertsContainer, ctx.state.spaceWeatherAlerts);
       renderForecast(forecastContainer, ctx.state.spaceWeatherForecast);
       updateHeader();
     } catch (error) {
       console.error("Failed to load space weather data:", error);
-      ctx.state.lastSpaceWeatherFetchedAt = null;
       updateHeader();
       setError(launchesContainer, "发射动态加载失败。");
       setError(alertsContainer, "NOAA Alerts 加载失败。");

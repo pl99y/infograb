@@ -1,0 +1,68 @@
+[
+  {
+    "key": "nasdaq",
+    "name": "NASDAQ Composite",
+    "symbol": "^IXIC",
+    "price": 24493.168,
+    "change_percent": -0.96,
+    "source": "yahoo_finance",
+    "fetched_at": "2027-01-02T21:17:12.821766+00:00",
+    "quote_time": "2026-12-31T22:15:59+00:00",
+    "status": "available"
+  },
+  {
+    "key": "sp500",
+    "name": "S&P 500",
+    "symbol": "^GSPC",
+    "price": 7265.61,
+    "change_percent": -0.9,
+    "source": "yahoo_finance",
+    "fetched_at": "2027-01-02T21:17:12.821766+00:00",
+    "quote_time": "2026-12-31T21:30:26+00:00",
+    "status": "available"
+  },
+  {
+    "key": "dowjones",
+    "name": "Dow Jones Industrial Average",
+    "symbol": "^DJI",
+    "price": 49520.78,
+    "change_percent": -0.88,
+    "source": "yahoo_finance",
+    "fetched_at": "2027-01-02T21:17:12.821766+00:00",
+    "quote_time": "2026-12-31T21:30:41+00:00",
+    "status": "available"
+  },
+  {
+    "key": "a_share_sse",
+    "name": "上证指数",
+    "symbol": "000001.SS",
+    "price": 3610.9717,
+    "change_percent": 0.76,
+    "source": "yahoo_finance",
+    "fetched_at": "2027-01-02T21:17:12.821766+00:00",
+    "quote_time": "2026-12-31T07:00:24+00:00",
+    "status": "available"
+  },
+  {
+    "key": "nikkei225",
+    "name": "Nikkei 225",
+    "symbol": "^N225",
+    "price": 61060.46,
+    "change_percent": 0.5,
+    "source": "yahoo_finance",
+    "fetched_at": "2027-01-02T21:17:12.821766+00:00",
+    "quote_time": "2026-12-30T06:45:03+00:00",
+    "status": "available"
+  },
+  {
+    "key": "hangseng",
+    "name": "Hang Seng Index",
+    "symbol": "^HSI",
+    "price": 22773.48,
+    "change_percent": 0.22,
+    "source": "yahoo_finance",
+    "fetched_at": "2027-01-02T21:17:12.821766+00:00",
+    "quote_time": "2026-12-31T04:08:52+00:00",
+    "status": "available"
+  }
+]

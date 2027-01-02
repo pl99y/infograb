@@ -1,0 +1,372 @@
+{
+  "version": 3,
+  "generated_at": "2027-01-02T21:18:04.825661+00:00",
+  "last_profile": "15m",
+  "profile": "15m",
+  "steps": [
+    {
+      "name": "energy_latest.json",
+      "ok": true,
+      "status": "success"
+    },
+    {
+      "name": "market_latest.json",
+      "ok": true,
+      "status": "success"
+    },
+    {
+      "name": "aviation_alerts.json",
+      "ok": true,
+      "status": "success"
+    },
+    {
+      "name": "aviation_disruptions.json",
+      "ok": true,
+      "status": "success"
+    },
+    {
+      "name": "weather_alerts.json",
+      "ok": true,
+      "status": "success"
+    },
+    {
+      "name": "disaster_ongoing.json",
+      "ok": true,
+      "status": "success"
+    },
+    {
+      "name": "telegram.json",
+      "ok": true,
+      "status": "success"
+    },
+    {
+      "name": "news_timeline_latest.json",
+      "ok": true,
+      "status": "success"
+    },
+    {
+      "name": "news_hotsearch_latest.json",
+      "ok": true,
+      "status": "success"
+    },
+    {
+      "name": "f1_live.json",
+      "ok": false,
+      "status": "failed"
+    },
+    {
+      "name": "history_today.json",
+      "ok": true,
+      "status": "success"
+    },
+    {
+      "name": "market_calendar.json",
+      "ok": false,
+      "status": "unverified"
+    },
+    {
+      "name": "commodities_latest.json",
+      "ok": true,
+      "status": "success"
+    },
+    {
+      "name": "focus_latest.json",
+      "ok": true,
+      "status": "success"
+    },
+    {
+      "name": "local_weather.json",
+      "ok": true,
+      "status": "success"
+    },
+    {
+      "name": "tibo_reset.json",
+      "ok": true,
+      "status": "success"
+    }
+  ],
+  "profiles": {
+    "15m": {
+      "generated_at": "2027-01-02T21:18:04.825661+00:00",
+      "files": {
+        "energy_latest.json": "2027-01-02T21:18:04.756609+00:00",
+        "market_latest.json": "2027-01-02T21:18:04.757934+00:00",
+        "aviation_alerts.json": "2027-01-02T21:18:04.760273+00:00",
+        "aviation_disruptions.json": "2027-01-02T21:18:04.762002+00:00",
+        "weather_alerts.json": "2027-01-02T21:18:04.772827+00:00",
+        "disaster_ongoing.json": "2027-01-02T21:18:04.773620+00:00",
+        "telegram.json": "2027-01-02T21:18:04.811737+00:00",
+        "news_timeline_latest.json": "2027-01-02T21:18:04.815701+00:00",
+        "news_hotsearch_latest.json": "2027-01-02T21:18:04.819082+00:00",
+        "f1_live.json": "2026-12-31T23:48:04.844244+00:00",
+        "history_today.json": "2027-01-02T21:18:04.754586+00:00",
+        "market_calendar.json": "2027-01-02T21:18:04.749410+00:00",
+        "commodities_latest.json": "2027-01-02T21:18:04.750631+00:00",
+        "focus_latest.json": "2027-01-02T21:18:04.753367+00:00",
+        "local_weather.json": "2027-01-02T21:18:04.743408+00:00",
+        "tibo_reset.json": "2027-01-02T21:18:04.742390+00:00"
+      },
+      "datasets": {
+        "energy_latest.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:17:09.886416+00:00",
+          "last_success_at": "2027-01-02T21:17:09.886416+00:00"
+        },
+        "market_latest.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:17:12.821702+00:00",
+          "last_success_at": "2027-01-02T21:17:12.821702+00:00"
+        },
+        "aviation_alerts.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:17:14.357090+00:00",
+          "last_success_at": "2027-01-02T21:17:14.357090+00:00"
+        },
+        "aviation_disruptions.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:17:14.357090+00:00",
+          "last_success_at": "2027-01-02T21:17:14.357090+00:00"
+        },
+        "weather_alerts.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:17:18.358068+00:00",
+          "last_success_at": "2027-01-02T21:17:18.358068+00:00"
+        },
+        "disaster_ongoing.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:17:18.358068+00:00",
+          "last_success_at": "2027-01-02T21:17:18.358068+00:00"
+        },
+        "telegram.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:17:24.299704+00:00",
+          "last_success_at": "2027-01-02T21:17:24.299704+00:00"
+        },
+        "news_timeline_latest.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:17:33.584074+00:00",
+          "last_success_at": "2027-01-02T21:17:33.584074+00:00"
+        },
+        "news_hotsearch_latest.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:17:53.178644+00:00",
+          "last_success_at": "2027-01-02T21:17:53.178644+00:00"
+        },
+        "f1_live.json": {
+          "status": "failed",
+          "last_attempt_at": "2027-01-02T21:18:03.712877+00:00",
+          "last_success_at": "2026-12-31T23:48:02.848065+00:00"
+        },
+        "history_today.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:18:04.738852+00:00",
+          "last_success_at": "2027-01-02T21:18:04.738852+00:00"
+        },
+        "market_calendar.json": {
+          "status": "unverified",
+          "last_attempt_at": null,
+          "last_success_at": null
+        },
+        "commodities_latest.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:17:14.191528+00:00",
+          "last_success_at": "2027-01-02T21:17:14.191528+00:00"
+        },
+        "focus_latest.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:18:03.711319+00:00",
+          "last_success_at": "2027-01-02T21:18:03.711319+00:00"
+        },
+        "local_weather.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:17:09.640473+00:00",
+          "last_success_at": "2027-01-02T21:17:09.640473+00:00"
+        },
+        "tibo_reset.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T21:17:09.641170+00:00",
+          "last_success_at": "2027-01-02T21:17:09.641170+00:00"
+        }
+      },
+      "steps": [
+        {
+          "name": "energy_latest.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "market_latest.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "aviation_alerts.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "aviation_disruptions.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "weather_alerts.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "disaster_ongoing.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "telegram.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "news_timeline_latest.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "news_hotsearch_latest.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "f1_live.json",
+          "ok": false,
+          "status": "failed"
+        },
+        {
+          "name": "history_today.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "market_calendar.json",
+          "ok": false,
+          "status": "unverified"
+        },
+        {
+          "name": "commodities_latest.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "focus_latest.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "local_weather.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "tibo_reset.json",
+          "ok": true,
+          "status": "success"
+        }
+      ]
+    },
+    "12h": {
+      "generated_at": "2027-01-02T18:07:40.126773+00:00",
+      "files": {
+        "space_weather_alerts.json": "2027-01-02T18:07:40.112760+00:00",
+        "space_weather_forecast.json": "2027-01-02T18:07:40.113972+00:00",
+        "space_launches_latest.json": "2027-01-02T18:07:40.114912+00:00",
+        "mnd_pla_dashboard.json": "2027-01-02T18:07:40.117563+00:00",
+        "public_health_latest.json": "2027-01-02T18:07:40.123030+00:00",
+        "f1_news.json": "2027-01-02T18:07:40.124703+00:00",
+        "history_today.json": "2027-01-02T18:07:40.125889+00:00",
+        "local_weather.json": "2027-01-02T18:07:40.126762+00:00"
+      },
+      "datasets": {
+        "space_weather_alerts.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T18:07:10.234090+00:00",
+          "last_success_at": "2027-01-02T18:07:10.234090+00:00"
+        },
+        "space_weather_forecast.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T18:07:10.234090+00:00",
+          "last_success_at": "2027-01-02T18:07:10.234090+00:00"
+        },
+        "space_launches_latest.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T18:07:26.285550+00:00",
+          "last_success_at": "2027-01-02T18:07:26.285550+00:00"
+        },
+        "mnd_pla_dashboard.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T18:07:27.074897+00:00",
+          "last_success_at": "2027-01-02T18:07:27.074897+00:00"
+        },
+        "public_health_latest.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T18:07:31.765985+00:00",
+          "last_success_at": "2027-01-02T18:07:31.765985+00:00"
+        },
+        "f1_news.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T18:07:34.834117+00:00",
+          "last_success_at": "2027-01-02T18:07:34.834117+00:00"
+        },
+        "history_today.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T18:07:40.108308+00:00",
+          "last_success_at": "2027-01-02T18:07:40.108308+00:00"
+        },
+        "local_weather.json": {
+          "status": "success",
+          "last_attempt_at": "2027-01-02T18:07:40.109904+00:00",
+          "last_success_at": "2027-01-02T18:07:40.109904+00:00"
+        }
+      },
+      "steps": [
+        {
+          "name": "space_weather_alerts.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "space_weather_forecast.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "space_launches_latest.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "mnd_pla_dashboard.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "public_health_latest.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "f1_news.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "history_today.json",
+          "ok": true,
+          "status": "success"
+        },
+        {
+          "name": "local_weather.json",
+          "ok": true,
+          "status": "success"
+        }
+      ]
+    }
+  }
+}
